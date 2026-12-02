@@ -504,34 +504,122 @@
 
       .final-content {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-        align-items: center;
-        gap: clamp(20px, 4vw, 48px);
+        gap: 20px;
         padding: clamp(20px, 4vw, 38px);
       }
 
-      .final-content .step-description {
-        max-width: 48ch;
+      .final-heading {
+        text-align: center;
+      }
+
+      .final-heading .step-title {
+        max-width: none;
+      }
+
+      .final-heading .step-description {
+        max-width: 56ch;
+        margin: 10px auto 0;
         line-height: 1.6;
+      }
+
+      .final-drift-card {
+        display: grid;
+        justify-items: center;
+        gap: 4px;
+        width: min(380px, 100%);
+        justify-self: center;
+        padding: 14px 20px;
+        border: 3px dashed #d18a20;
+        border-radius: 9px;
+        background: #fff0a8;
+        box-shadow: 4px 4px 0 #d18a20;
+        text-align: center;
+      }
+
+      .final-drift-label {
+        color: #70502b;
+        font-size: 0.76rem;
+      }
+
+      .final-drift-value {
+        margin: 0;
+        color: #59396e;
+        font-family: "Courier New", monospace;
+        font-size: clamp(2rem, 5vw, 3rem);
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .final-drift-summary {
+        margin: 2px 0 0;
+        color: #705e75;
+        font-size: 0.82rem;
+      }
+
+      .final-comparison {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(8px, 2vw, 20px);
+      }
+
+      .final-outfit-card {
+        min-width: 0;
+        overflow: hidden;
+        border: 3px solid #54356b;
+        border-radius: 9px;
+        background: #fffaf8;
+        box-shadow: 5px 5px 0 #d98db1;
+      }
+
+      .final-outfit-title {
+        margin: 0;
+        padding: 10px 8px;
+        background: #d7eee9;
+        color: #54356b;
+        font-size: clamp(0.65rem, 1.6vw, 0.9rem);
+        text-align: center;
+      }
+
+      .final-outfit-card:last-child .final-outfit-title {
+        background: #f6c6d9;
       }
 
       .final-outfit-panel {
         display: grid;
-        min-height: min(560px, 72svh);
+        min-height: min(480px, 58svh);
         place-items: end center;
         overflow: hidden;
-        border: 2px dashed #e88eb4;
-        border-radius: 9px;
+        border-top: 2px dashed #e88eb4;
         background:
           linear-gradient(to bottom right, rgb(55 120 128 / 49%), rgb(159 231 239 / 49%)),
           url("assets/backgroundgame1.png") center / cover;
       }
 
+      .final-outfit-panel .closet-character__stage {
+        width: min(300px, 92%, 42svh);
+      }
+
+      .final-vs {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 3px solid #54356b;
+        border-radius: 50%;
+        background: #fff0a8;
+        box-shadow: 3px 3px 0 #d18a20;
+        color: #54356b;
+        font-family: "Courier New", monospace;
+        font-size: 0.72rem;
+        font-weight: 900;
+      }
+
       .final-actions {
         display: flex;
         flex-wrap: wrap;
+        justify-content: center;
         gap: 12px;
-        margin-top: 26px;
       }
 
       .welcome-actions {
@@ -978,67 +1066,159 @@
       }
 
       .closet-suggestion {
-        position: absolute;
-        z-index: 30;
+        position: fixed;
+        z-index: 100;
+        inset: 0;
         display: grid;
-        grid-template-columns: 1fr auto;
-        align-items: start;
-        gap: 8px;
-        width: max-content;
-        max-width: min(280px, calc(100% - 24px));
-        max-height: calc(100% - 76px);
-        overflow: auto;
-        padding: 12px 12px 12px 16px;
-        border: 3px solid #54356b;
-        border-radius: 10px;
-        background: #fff4f8;
-        color: #38244f;
-        box-shadow: 5px 5px 0 #d74791;
-        font-size: 0.86rem;
-        font-weight: 900;
-        line-height: 1.4;
+        place-items: center;
+        padding: 20px;
+        background: rgb(38 25 48 / 62%);
       }
 
       .closet-suggestion[hidden] {
         display: none;
       }
 
-      .closet-suggestion[data-intensity="2"] {
-        background: #f8ffd8;
-        box-shadow: 5px 5px 0 #a6a322;
-      }
-
-      .closet-suggestion[data-intensity="3"] {
-        background: #fff0a8;
-        box-shadow: 5px 5px 0 #d18a20;
-      }
-
-      .closet-suggestion[data-intensity="4"] {
-        background: #ffe0bd;
-        box-shadow: 5px 5px 0 #e46b42;
-      }
-
-      .closet-suggestion[data-intensity="5"] {
-        border-color: #a51f78;
-        background: #ffadd7;
-        box-shadow: 6px 6px 0 #a51f78;
+      .closet-suggestion__window {
+        position: relative;
+        display: grid;
+        justify-items: center;
+        gap: 12px;
+        width: min(360px, 100%);
+        padding: 20px;
+        border: 4px solid #54356b;
+        border-radius: 12px;
+        background: #fff4f8;
+        box-shadow: 7px 7px 0 #d74791;
+        color: #38244f;
+        text-align: center;
       }
 
       .closet-suggestion__message {
         margin: 0;
+        font-size: 1.08rem;
+        font-weight: 900;
+        line-height: 1.4;
       }
 
-      .closet-suggestion__dismiss {
-        min-width: 32px;
-        min-height: 32px;
-        padding: 2px 6px;
-        border: 2px solid currentColor;
+      .closet-suggestion__image {
+        width: min(100%, 200px);
+        height: 150px;
+        padding: 8px;
+        border: 2px dashed #e88eb4;
+        border-radius: 8px;
+        background: #fff;
+        object-fit: contain;
+      }
+
+      .closet-suggestion__name {
+        margin: -10px 0 0;
+        color: #705e75;
+        font-size: 0.85rem;
+        font-weight: 800;
+      }
+
+      .closet-suggestion__actions {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        width: 100%;
+      }
+
+      .closet-suggestion__actions button {
+        width: 112px;
+        padding: 10px 18px;
+        border: 2px solid #54356b;
+        border-radius: 7px;
+        font-weight: 900;
+      }
+
+      .closet-suggestion__close {
+        position: absolute;
+        z-index: 1;
+        top: 8px;
+        right: 8px;
+        display: grid;
+        width: 34px;
+        height: 34px;
+        place-items: center;
+        padding: 0;
+        border: 2px solid #54356b;
         border-radius: 6px;
         background: #fff;
-        color: inherit;
-        font-size: 1.2rem;
+        color: #38244f;
+        font-size: 1.15rem;
         font-weight: 900;
         line-height: 1;
+      }
+
+      .closet-suggestion__yes {
+        background: #a5e8df;
+        color: #38244f;
+      }
+
+      .closet-suggestion__no {
+        background: #fff;
+        color: #38244f;
+      }
+
+      .closet-suggestion[data-stage="2"] .closet-suggestion__window {
+        gap: 18px;
+        width: min(520px, 100%);
+        padding: 38px 28px 28px;
+      }
+
+      .closet-suggestion[data-stage="2"] .closet-suggestion__image {
+        width: min(100%, 250px);
+        height: 220px;
+      }
+
+      .closet-suggestion[data-stage="2"] .closet-suggestion__actions {
+        margin-top: 4px;
+      }
+
+      .closet-suggestion[data-stage="2"] .closet-suggestion__yes {
+        width: 160px;
+      }
+
+      .closet-suggestion[data-stage="3"] {
+        padding: 0;
+        background: rgb(38 25 48 / 88%);
+      }
+
+      .closet-suggestion[data-stage="3"] .closet-suggestion__window {
+        gap: 22px;
+        width: 100%;
+        min-height: 100svh;
+        align-content: center;
+        padding: 64px 24px 32px;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+      }
+
+      .closet-suggestion[data-stage="3"] .closet-suggestion__message {
+        font-size: clamp(1.4rem, 4vw, 2.4rem);
+      }
+
+      .closet-suggestion[data-stage="3"] .closet-suggestion__image {
+        width: min(60vw, 360px);
+        height: min(44svh, 330px);
+      }
+
+      .closet-suggestion[data-stage="3"] .closet-suggestion__yes {
+        width: min(280px, 80vw);
+        min-height: 68px;
+        font-size: 1.3rem;
+      }
+
+      .closet-suggestion[data-stage="3"] .closet-suggestion__close {
+        top: 14px;
+        right: 14px;
+        width: 24px;
+        height: 24px;
+        border-width: 1px;
+        font-size: 0.8rem;
       }
 
       .closet-footer {
@@ -1068,8 +1248,21 @@
           grid-template-columns: 1fr;
         }
 
+        .final-comparison {
+          grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+          gap: 8px;
+        }
+
         .final-outfit-panel {
-          min-height: min(420px, 60svh);
+          min-height: min(340px, 50svh);
+        }
+
+        .final-outfit-panel .closet-character__stage {
+          width: min(220px, 90%, 38svh);
+        }
+
+        .final-vs {
+          display: none;
         }
 
         .closet-wardrobe {
@@ -1292,10 +1485,6 @@
             </div>
             <div class="closet-character">
               <h2 class="closet-character__title pixel-font" id="closet-title" tabindex="-1"></h2>
-              <div class="closet-suggestion" id="closet-suggestion" role="status" aria-live="polite" aria-atomic="true" hidden>
-                  <p class="closet-suggestion__message" id="closet-suggestion-message"></p>
-                  <button class="closet-suggestion__dismiss" id="closet-suggestion-dismiss" type="button" aria-label="Dismiss suggestion">×</button>
-              </div>
               <div class="closet-character__stage" id="closet-character-stage">
                 <img class="closet-layer closet-layer--base" id="closet-base" alt="Selected character">
                 <img class="closet-layer closet-layer--hair" id="closet-hair" alt="">
@@ -1316,6 +1505,19 @@
         </div>
       </section>
 
+      <div class="closet-suggestion" id="closet-suggestion" hidden>
+        <section class="closet-suggestion__window" role="dialog" aria-modal="true" aria-labelledby="closet-suggestion-message">
+          <button class="closet-suggestion__close" id="closet-suggestion-close" type="button" aria-label="No, close suggestion" hidden>×</button>
+          <p class="closet-suggestion__message" id="closet-suggestion-message"></p>
+          <img class="closet-suggestion__image" id="closet-suggestion-image" alt="">
+          <p class="closet-suggestion__name" id="closet-suggestion-name"></p>
+          <div class="closet-suggestion__actions">
+            <button class="closet-suggestion__yes" id="closet-suggestion-yes" type="button">Yes</button>
+            <button class="closet-suggestion__no" id="closet-suggestion-no" type="button">No</button>
+          </div>
+        </section>
+      </div>
+
       <section class="setup-screen" id="final-screen" aria-labelledby="final-title" hidden>
         <div class="game-window">
           <header class="window-bar">
@@ -1323,15 +1525,30 @@
             <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
           </header>
           <div class="final-content">
-            <div>
+            <div class="final-heading">
               <p class="step-kicker">Your final look</p>
-              <h2 class="step-title" id="final-title" tabindex="-1">A look all your own</h2>
-              <p class="step-description">AI drift happens when suggestions slowly pull a look away from your first idea. Your final outfit is where your choices and those little detours landed—keep what feels like you.</p>
-              <div class="final-actions">
-                <button class="back-button" id="back-to-closet" type="button">← Back to closet</button>
-              </div>
+              <h2 class="step-title" id="final-title" tabindex="-1">Your look, before and after</h2>
+              <p class="step-description">See how your final outfit compares with the look you first put together.</p>
             </div>
-            <div class="final-outfit-panel" id="final-outfit" role="img" aria-label="Your final outfit"></div>
+            <div class="final-drift-card" aria-live="polite">
+              <span class="final-drift-label pixel-font">Drift Percentage</span>
+              <p class="final-drift-value" id="drift-percentage">0%</p>
+              <p class="final-drift-summary" id="drift-summary"></p>
+            </div>
+            <div class="final-comparison" role="group" aria-label="Outfit comparison">
+              <section class="final-outfit-card" aria-labelledby="original-outfit-title">
+                <h3 class="final-outfit-title pixel-font" id="original-outfit-title">Original outfit</h3>
+                <div class="final-outfit-panel" id="original-outfit" role="img" aria-label="Original outfit"></div>
+              </section>
+              <span class="final-vs" aria-hidden="true">VS</span>
+              <section class="final-outfit-card" aria-labelledby="final-outfit-title">
+                <h3 class="final-outfit-title pixel-font" id="final-outfit-title">Final outfit</h3>
+                <div class="final-outfit-panel" id="final-outfit" role="img" aria-label="Final outfit"></div>
+              </section>
+            </div>
+            <div class="final-actions">
+              <button class="back-button" id="back-to-closet" type="button">← Back to closet</button>
+            </div>
           </div>
         </div>
       </section>
@@ -1366,10 +1583,13 @@
       const welcomeScreen = document.querySelector("#welcome-screen");
       const closetScreen = document.querySelector("#closet-screen");
       const finalScreen = document.querySelector("#final-screen");
-      const closetCharacter = document.querySelector(".closet-character");
       const closetCharacterStage = document.querySelector("#closet-character-stage");
       const closetSuggestion = document.querySelector("#closet-suggestion");
       const closetSuggestionMessage = document.querySelector("#closet-suggestion-message");
+      const closetSuggestionImage = document.querySelector("#closet-suggestion-image");
+      const closetSuggestionName = document.querySelector("#closet-suggestion-name");
+      const closetSuggestionClose = document.querySelector("#closet-suggestion-close");
+      const closetSuggestionNo = document.querySelector("#closet-suggestion-no");
       const closetItems = document.querySelector("#closet-items");
       const swatchGrid = document.querySelector("#swatch-grid");
       const hairSwatchGrid = document.querySelector("#hair-swatch-grid");
@@ -1383,6 +1603,9 @@
       const closetTitle = document.querySelector("#closet-title");
       const finalTitle = document.querySelector("#final-title");
       const finalOutfit = document.querySelector("#final-outfit");
+      const originalOutfit = document.querySelector("#original-outfit");
+      const driftPercentage = document.querySelector("#drift-percentage");
+      const driftSummary = document.querySelector("#drift-summary");
 
       function selectTone(tone, input) {
         document.querySelectorAll(".swatch-card").forEach((card) => {
@@ -1616,6 +1839,7 @@
         }
       ];
 
+      const closetCategoryIds = closetCategories.map((category) => category.id);
       const closetSelection = {
         dress: null,
         shirt: null,
@@ -1626,53 +1850,56 @@
       };
       let activeClosetCategory = "dress";
       let closetInitialized = false;
-      let closetInteractionCount = 0;
+      let closetItemSelectionCount = 0;
+      let originalClosetSelection = null;
       let suggestionReturnFocus = null;
+      let suggestedClosetItem = null;
+      let suggestedClosetCategory = null;
 
-      const closetSuggestionMessages = [
-        "Want to explore another option? This is only a suggestion.",
-        "A different style might suit this look better!",
-        "Maybe a different {category} would pull the outfit together.",
-        "A brighter choice could make this whole look pop!",
-        "This look needs a bolder twist. Maybe switch things up!",
-        "A full style reset would make this look much more polished!"
-      ];
-
-      function positionClosetSuggestion() {
-        if (closetSuggestion.hidden) return;
-        const containerWidth = closetCharacter.clientWidth;
-        const containerHeight = closetCharacter.clientHeight;
-        const maxLeft = Math.max(12, containerWidth - closetSuggestion.offsetWidth - 12);
-        const maxTop = Math.max(12, containerHeight - closetSuggestion.offsetHeight - 12);
-        const minTop = Math.min(64, maxTop);
-        const left = 12 + Math.random() * (maxLeft - 12);
-        const top = minTop + Math.random() * (maxTop - minTop);
-        closetSuggestion.style.left = `${left}px`;
-        closetSuggestion.style.top = `${top}px`;
-      }
-
-      function showClosetSuggestion(driftLevel, categoryId) {
+      function showClosetSuggestion(categoryId, selectedItem, selectionCount) {
         const category = closetCategories.find((entry) => entry.id === categoryId);
-        const messageIndex = Math.min(driftLevel, closetSuggestionMessages.length - 1);
-        closetSuggestionMessage.textContent = closetSuggestionMessages[messageIndex]
-          .replace("{category}", category ? category.label.toLowerCase() : "style");
-        closetSuggestion.dataset.intensity = String(driftLevel);
+        const alternatives = category?.items.filter((item) => item.id !== selectedItem.id) || [];
+        if (alternatives.length === 0) return;
+
+        const stage = selectionCount < 4 ? 1 : selectionCount < 8 ? 2 : 3;
+        const messages = [
+          "This would also look good!",
+          "What about this instead?",
+          "This would be better."
+        ];
+        suggestedClosetItem = alternatives[Math.floor(Math.random() * alternatives.length)];
+        suggestedClosetCategory = categoryId;
+        closetSuggestion.dataset.stage = String(stage);
+        closetSuggestionMessage.textContent = messages[stage - 1];
+        closetSuggestionImage.src = suggestedClosetItem.image;
+        closetSuggestionImage.alt = suggestedClosetItem.name;
+        closetSuggestionName.textContent = suggestedClosetItem.name;
+        closetSuggestionNo.hidden = stage > 1;
+        closetSuggestionClose.hidden = stage === 1;
         closetSuggestion.hidden = false;
-        positionClosetSuggestion();
+        (stage === 1 ? closetSuggestionNo : closetSuggestionClose).focus();
       }
 
-      function recordClosetInteraction(categoryId, returnFocus = null) {
-        closetInteractionCount += 1;
-        const categoryIndex = closetCategories.findIndex((entry) => entry.id === categoryId);
-        const driftLevel = Math.min(5, Math.max(Math.floor(closetInteractionCount / 2), categoryIndex));
-        closetScreen.dataset.driftLevel = String(driftLevel);
+      function recordClosetInteraction(categoryId, returnFocus = null, selectedItem = null) {
         suggestionReturnFocus = returnFocus
           || closetItems.querySelector(".closet-item.is-selected")
           || document.querySelector(".closet-tab.is-active");
-        const popupProbability = Math.min(0.9, 0.15 + closetInteractionCount * 0.09);
-        if (Math.random() < popupProbability) {
-          showClosetSuggestion(driftLevel, categoryId);
+        if (selectedItem) {
+          closetItemSelectionCount += 1;
         }
+        if (selectedItem && closetItemSelectionCount % 2 === 0) {
+          if (!originalClosetSelection) {
+            originalClosetSelection = snapshotClosetSelection();
+          }
+          showClosetSuggestion(categoryId, selectedItem, closetItemSelectionCount);
+        }
+      }
+
+      function snapshotClosetSelection() {
+        return Object.fromEntries(closetCategoryIds.map((categoryId) => [
+          categoryId,
+          closetSelection[categoryId] ? { ...closetSelection[categoryId] } : null
+        ]));
       }
 
       function getSelectedSetupImage(selector) {
@@ -1708,10 +1935,10 @@
         hair.alt = `${hairName} hair`;
       }
 
-      function renderClosetOutfit() {
-        ["dress", "shirt", "jeans", "skirt", "accessory", "shoe"].forEach((categoryId) => {
-          const layer = document.querySelector(`#closet-${categoryId}`);
-          const item = closetSelection[categoryId];
+      function renderClosetOutfit(stage = closetCharacterStage, selection = closetSelection) {
+        closetCategoryIds.forEach((categoryId) => {
+          const layer = stage.querySelector(`#closet-${categoryId}`);
+          const item = selection[categoryId];
           if (item) {
             layer.src = item.image;
             layer.alt = item.name;
@@ -1726,7 +1953,7 @@
         });
       }
 
-      function selectClosetItem(categoryId, item) {
+      function applyClosetItem(categoryId, item) {
         if (closetSelection[categoryId]?.id === item.id) {
           closetSelection[categoryId] = null;
         } else {
@@ -1749,7 +1976,11 @@
 
         renderClosetOutfit();
         renderClosetItems(activeClosetCategory);
-        recordClosetInteraction(categoryId);
+      }
+
+      function selectClosetItem(categoryId, item) {
+        applyClosetItem(categoryId, item);
+        recordClosetInteraction(categoryId, null, closetSelection[categoryId]);
       }
 
       function clearClosetCategory(categoryId) {
@@ -1850,12 +2081,26 @@
 
       document.querySelector("#finish-button").addEventListener("click", () => {
         closetSuggestion.hidden = true;
+        if (!originalClosetSelection) {
+          originalClosetSelection = snapshotClosetSelection();
+        }
         renderClosetBase();
         renderClosetOutfit();
+        const originalStage = closetCharacterStage.cloneNode(true);
+        renderClosetOutfit(originalStage, originalClosetSelection);
+        originalStage.id = "original-outfit-stage";
+        originalStage.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+        originalOutfit.replaceChildren(originalStage);
         const finalStage = closetCharacterStage.cloneNode(true);
         finalStage.id = "final-outfit-stage";
         finalStage.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
         finalOutfit.replaceChildren(finalStage);
+        const changedSlots = closetCategoryIds.filter((categoryId) =>
+          originalClosetSelection[categoryId]?.id !== closetSelection[categoryId]?.id
+        ).length;
+        const percentage = Math.round((changedSlots / closetCategoryIds.length) * 100);
+        driftPercentage.textContent = `${percentage}%`;
+        driftSummary.textContent = `${changedSlots} of ${closetCategoryIds.length} outfit slots differ from your original look.`;
         closetScreen.hidden = true;
         finalScreen.hidden = false;
         finalTitle.focus();
@@ -1867,11 +2112,45 @@
         closetTitle.focus();
       });
 
-      document.querySelector("#closet-suggestion-dismiss").addEventListener("click", () => {
+      function closeClosetSuggestion() {
         closetSuggestion.hidden = true;
+        suggestedClosetItem = null;
+        suggestedClosetCategory = null;
         suggestionReturnFocus?.focus();
+      }
+
+      document.querySelector("#closet-suggestion-yes").addEventListener("click", () => {
+        if (suggestedClosetItem && suggestedClosetCategory) {
+          applyClosetItem(suggestedClosetCategory, suggestedClosetItem);
+        }
+        closetSuggestion.hidden = true;
+        suggestedClosetItem = null;
+        suggestedClosetCategory = null;
+        closetTitle.focus();
       });
-      window.addEventListener("resize", positionClosetSuggestion);
+
+      closetSuggestionNo.addEventListener("click", closeClosetSuggestion);
+      closetSuggestionClose.addEventListener("click", closeClosetSuggestion);
+
+      document.querySelector(".closet-suggestion__window").addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          event.preventDefault();
+          closeClosetSuggestion();
+          return;
+        }
+        if (event.key !== "Tab") return;
+
+        const buttons = document.querySelectorAll(".closet-suggestion__window button:not([hidden])");
+        const firstButton = buttons[0];
+        const lastButton = buttons[buttons.length - 1];
+        if (event.shiftKey && document.activeElement === firstButton) {
+          event.preventDefault();
+          lastButton.focus();
+        } else if (!event.shiftKey && document.activeElement === lastButton) {
+          event.preventDefault();
+          firstButton.focus();
+        }
+      });
     </script>
   </body>
 </html>
