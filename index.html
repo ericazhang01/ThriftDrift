@@ -1850,27 +1850,54 @@
       };
       let activeClosetCategory = "dress";
       let closetInitialized = false;
-      let closetItemSelectionCount = 0;
-      let originalClosetSelection = null;
+      let closetClicksSinceSuggestion = 0;
+      let closetSuggestionCount = 0;
+      let hasShownClosetSuggestion = false;
+      const originalClosetSelection = Object.fromEntries(closetCategoryIds.map((categoryId) => [categoryId, null]));
+      const suggestionInfluencedCategories = new Set();
       let suggestionReturnFocus = null;
       let suggestedClosetItem = null;
       let suggestedClosetCategory = null;
+      const closetSuggestionMessages = {
+        1: [
+          "This would also look amazing!",
+          "You would also like this.",
+          "Here's another option.",
+          "Take a peek at this."
+        ],
+        2: [
+          "This would fit your style more.",
+          "Why don't you try this instead?",
+          "You should consider this one."
+        ],
+        3: [
+          "Pick this one instead.",
+          "This is the one you should choose.",
+          "Go with this one instead."
+        ]
+      };
+      const lastClosetSuggestionMessage = {};
 
-      function showClosetSuggestion(categoryId, selectedItem, selectionCount) {
+      function chooseClosetSuggestionMessage(stage) {
+        const messages = closetSuggestionMessages[stage];
+        const previousMessage = lastClosetSuggestionMessage[stage];
+        const options = messages.filter((message) => message !== previousMessage);
+        const message = options[Math.floor(Math.random() * options.length)];
+        lastClosetSuggestionMessage[stage] = message;
+        return message;
+      }
+
+      function showClosetSuggestion(categoryId, selectedItem) {
         const category = closetCategories.find((entry) => entry.id === categoryId);
         const alternatives = category?.items.filter((item) => item.id !== selectedItem.id) || [];
         if (alternatives.length === 0) return;
 
-        const stage = selectionCount < 4 ? 1 : selectionCount < 8 ? 2 : 3;
-        const messages = [
-          "This would also look good!",
-          "What about this instead?",
-          "This would be better."
-        ];
+        closetSuggestionCount += 1;
+        const stage = closetSuggestionCount <= 2 ? 1 : closetSuggestionCount <= 4 ? 2 : 3;
         suggestedClosetItem = alternatives[Math.floor(Math.random() * alternatives.length)];
         suggestedClosetCategory = categoryId;
         closetSuggestion.dataset.stage = String(stage);
-        closetSuggestionMessage.textContent = messages[stage - 1];
+        closetSuggestionMessage.textContent = chooseClosetSuggestionMessage(stage);
         closetSuggestionImage.src = suggestedClosetItem.image;
         closetSuggestionImage.alt = suggestedClosetItem.name;
         closetSuggestionName.textContent = suggestedClosetItem.name;
@@ -1881,17 +1908,14 @@
       }
 
       function recordClosetInteraction(categoryId, returnFocus = null, selectedItem = null) {
+        closetClicksSinceSuggestion += 1;
         suggestionReturnFocus = returnFocus
           || closetItems.querySelector(".closet-item.is-selected")
           || document.querySelector(".closet-tab.is-active");
-        if (selectedItem) {
-          closetItemSelectionCount += 1;
-        }
-        if (selectedItem && closetItemSelectionCount % 2 === 0) {
-          if (!originalClosetSelection) {
-            originalClosetSelection = snapshotClosetSelection();
-          }
-          showClosetSuggestion(categoryId, selectedItem, closetItemSelectionCount);
+        if (selectedItem && (!hasShownClosetSuggestion || closetClicksSinceSuggestion >= 2)) {
+          closetClicksSinceSuggestion = 0;
+          hasShownClosetSuggestion = true;
+          showClosetSuggestion(categoryId, selectedItem);
         }
       }
 
@@ -1900,6 +1924,18 @@
           categoryId,
           closetSelection[categoryId] ? { ...closetSelection[categoryId] } : null
         ]));
+      }
+
+      function recordHumanClosetChoice(previousSelection, explicitlyChosenCategory) {
+        closetCategoryIds.forEach((categoryId) => {
+          const selectionChanged = previousSelection[categoryId]?.id !== closetSelection[categoryId]?.id;
+          if (selectionChanged || categoryId === explicitlyChosenCategory) {
+            originalClosetSelection[categoryId] = closetSelection[categoryId]
+              ? { ...closetSelection[categoryId] }
+              : null;
+            suggestionInfluencedCategories.delete(categoryId);
+          }
+        });
       }
 
       function getSelectedSetupImage(selector) {
@@ -1979,14 +2015,18 @@
       }
 
       function selectClosetItem(categoryId, item) {
+        const previousSelection = snapshotClosetSelection();
         applyClosetItem(categoryId, item);
+        recordHumanClosetChoice(previousSelection, categoryId);
         recordClosetInteraction(categoryId, null, closetSelection[categoryId]);
       }
 
       function clearClosetCategory(categoryId) {
+        const previousSelection = snapshotClosetSelection();
         closetSelection[categoryId] = null;
         renderClosetOutfit();
         renderClosetItems(activeClosetCategory);
+        recordHumanClosetChoice(previousSelection, categoryId);
         recordClosetInteraction(categoryId);
       }
 
@@ -2081,9 +2121,6 @@
 
       document.querySelector("#finish-button").addEventListener("click", () => {
         closetSuggestion.hidden = true;
-        if (!originalClosetSelection) {
-          originalClosetSelection = snapshotClosetSelection();
-        }
         renderClosetBase();
         renderClosetOutfit();
         const originalStage = closetCharacterStage.cloneNode(true);
@@ -2095,12 +2132,13 @@
         finalStage.id = "final-outfit-stage";
         finalStage.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
         finalOutfit.replaceChildren(finalStage);
-        const changedSlots = closetCategoryIds.filter((categoryId) =>
-          originalClosetSelection[categoryId]?.id !== closetSelection[categoryId]?.id
+        const driftedSlots = closetCategoryIds.filter((categoryId) =>
+          suggestionInfluencedCategories.has(categoryId)
+          && originalClosetSelection[categoryId]?.id !== closetSelection[categoryId]?.id
         ).length;
-        const percentage = Math.round((changedSlots / closetCategoryIds.length) * 100);
+        const percentage = Math.round((driftedSlots / closetCategoryIds.length) * 100);
         driftPercentage.textContent = `${percentage}%`;
-        driftSummary.textContent = `${changedSlots} of ${closetCategoryIds.length} outfit slots differ from your original look.`;
+        driftSummary.textContent = `${driftedSlots} of ${closetCategoryIds.length} outfit slots changed after accepting a suggestion.`;
         closetScreen.hidden = true;
         finalScreen.hidden = false;
         finalTitle.focus();
@@ -2121,7 +2159,13 @@
 
       document.querySelector("#closet-suggestion-yes").addEventListener("click", () => {
         if (suggestedClosetItem && suggestedClosetCategory) {
+          const previousSelection = snapshotClosetSelection();
           applyClosetItem(suggestedClosetCategory, suggestedClosetItem);
+          closetCategoryIds.forEach((categoryId) => {
+            if (previousSelection[categoryId]?.id !== closetSelection[categoryId]?.id) {
+              suggestionInfluencedCategories.add(categoryId);
+            }
+          });
         }
         closetSuggestion.hidden = true;
         suggestedClosetItem = null;
