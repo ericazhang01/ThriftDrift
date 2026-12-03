@@ -502,6 +502,38 @@
         max-width: 48ch;
       }
 
+      .final-content {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+        align-items: center;
+        gap: clamp(20px, 4vw, 48px);
+        padding: clamp(20px, 4vw, 38px);
+      }
+
+      .final-content .step-description {
+        max-width: 48ch;
+        line-height: 1.6;
+      }
+
+      .final-outfit-panel {
+        display: grid;
+        min-height: min(560px, 72svh);
+        place-items: end center;
+        overflow: hidden;
+        border: 2px dashed #e88eb4;
+        border-radius: 9px;
+        background:
+          linear-gradient(to bottom right, rgb(55 120 128 / 49%), rgb(159 231 239 / 49%)),
+          url("assets/backgroundgame1.png") center / cover;
+      }
+
+      .final-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 26px;
+      }
+
       .welcome-actions {
         display: flex;
         flex-wrap: wrap;
@@ -1010,16 +1042,34 @@
       }
 
       .closet-footer {
-        display: flex;
-        justify-content: flex-start;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
         padding: 12px 18px;
         border-top: 0;
         background: #d7eee9;
       }
 
+      .closet-footer > button {
+        min-width: 0;
+        text-align: center;
+      }
+
+      .closet-footer .continue-button {
+        width: auto;
+      }
+
       @media (max-width: 700px) {
         .closet-content {
           grid-template-columns: 1fr;
+        }
+
+        .final-content {
+          grid-template-columns: 1fr;
+        }
+
+        .final-outfit-panel {
+          min-height: min(420px, 60svh);
         }
 
         .closet-wardrobe {
@@ -1261,7 +1311,28 @@
           </div>
           <footer class="closet-footer">
             <button class="back-button" id="back-to-welcome" type="button">← Back to welcome</button>
+            <button class="continue-button" id="finish-button" type="button">Finish</button>
           </footer>
+        </div>
+      </section>
+
+      <section class="setup-screen" id="final-screen" aria-labelledby="final-title" hidden>
+        <div class="game-window">
+          <header class="window-bar">
+            <p class="window-bar__title pixel-font">Thrift Drift — The Final Look</p>
+            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+          </header>
+          <div class="final-content">
+            <div>
+              <p class="step-kicker">Your final look</p>
+              <h2 class="step-title" id="final-title" tabindex="-1">A look all your own</h2>
+              <p class="step-description">AI drift happens when suggestions slowly pull a look away from your first idea. Your final outfit is where your choices and those little detours landed—keep what feels like you.</p>
+              <div class="final-actions">
+                <button class="back-button" id="back-to-closet" type="button">← Back to closet</button>
+              </div>
+            </div>
+            <div class="final-outfit-panel" id="final-outfit" role="img" aria-label="Your final outfit"></div>
+          </div>
         </div>
       </section>
     </main>
@@ -1294,7 +1365,9 @@
       const hairScreen = document.querySelector("#hair-screen");
       const welcomeScreen = document.querySelector("#welcome-screen");
       const closetScreen = document.querySelector("#closet-screen");
+      const finalScreen = document.querySelector("#final-screen");
       const closetCharacter = document.querySelector(".closet-character");
+      const closetCharacterStage = document.querySelector("#closet-character-stage");
       const closetSuggestion = document.querySelector("#closet-suggestion");
       const closetSuggestionMessage = document.querySelector("#closet-suggestion-message");
       const closetItems = document.querySelector("#closet-items");
@@ -1308,6 +1381,8 @@
       const hairTitle = document.querySelector("#hair-title");
       const welcomeTitle = document.querySelector("#welcome-title");
       const closetTitle = document.querySelector("#closet-title");
+      const finalTitle = document.querySelector("#final-title");
+      const finalOutfit = document.querySelector("#final-outfit");
 
       function selectTone(tone, input) {
         document.querySelectorAll(".swatch-card").forEach((card) => {
@@ -1771,6 +1846,25 @@
         closetScreen.hidden = true;
         welcomeScreen.hidden = false;
         welcomeTitle.focus();
+      });
+
+      document.querySelector("#finish-button").addEventListener("click", () => {
+        closetSuggestion.hidden = true;
+        renderClosetBase();
+        renderClosetOutfit();
+        const finalStage = closetCharacterStage.cloneNode(true);
+        finalStage.id = "final-outfit-stage";
+        finalStage.querySelectorAll("[id]").forEach((element) => element.removeAttribute("id"));
+        finalOutfit.replaceChildren(finalStage);
+        closetScreen.hidden = true;
+        finalScreen.hidden = false;
+        finalTitle.focus();
+      });
+      
+      document.querySelector("#back-to-closet").addEventListener("click", () => {
+        finalScreen.hidden = true;
+        closetScreen.hidden = false;
+        closetTitle.focus();
       });
 
       document.querySelector("#closet-suggestion-dismiss").addEventListener("click", () => {
