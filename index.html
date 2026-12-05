@@ -582,6 +582,10 @@
         padding: clamp(20px, 4vw, 38px);
       }
 
+      .instructions-content .instructions-list {
+        margin-top: clamp(28px, 5vh, 52px);
+      }
+
       .instructions-list {
         display: grid;
         gap: 18px;
@@ -596,9 +600,38 @@
         padding-left: 5px;
       }
 
-      #instructions-screen .setup-footer {
+      .instructions-help-hint {
+        display: flex;
+        align-items: center;
+        gap: 12px;
         margin-top: auto;
-        padding-top: 30px;
+        padding-top: 24px;
+        color: #705e75;
+        line-height: 1.5;
+      }
+
+      .instructions-help-hint__icon {
+        display: grid;
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        border: 2px solid #54356b;
+        border-radius: 50%;
+        background: #75d7d0;
+        box-shadow: 0 3px 0 #d98db1;
+        color: #54356b;
+        font-size: 1.1rem;
+        font-weight: 900;
+      }
+
+      .instructions-help-hint p {
+        margin: 0;
+      }
+
+      #instructions-screen .setup-footer {
+        margin-top: 0;
+        padding-top: 18px;
       }
 
       .final-content {
@@ -675,7 +708,7 @@
         margin: 0;
         padding: 10px 8px;
         background: var(--drift-stage);
-        transition: background-color 30s linear;
+        transition: background-color 60s linear;
         color: #54356b;
         font-size: clamp(0.65rem, 1.6vw, 0.9rem);
         text-align: center;
@@ -735,7 +768,7 @@
         grid-template-columns: minmax(300px, 430px) minmax(360px, 1fr);
         min-height: 680px;
         background: var(--drift-stage);
-        transition: background-color 30s linear;
+        transition: background-color 60s linear;
       }
 
       #closet-screen {
@@ -757,14 +790,14 @@
         --drift-selected-bg: #ffedf5;
         --drift-shadow: #f4c1d6;
         --drift-active-shadow: #438b89;
-        --drift-scene-tint: #02cbca;
+        --drift-scene-tint: #63c9c2;
         --drift-scene-tint-opacity: 0;
       }
 
       #closet-screen[data-drift-level="1"] {
         --drift-accent: #70d8d2;
         --drift-stage: #d6efeb;
-        --drift-wardrobe: #fffaf5;
+        --drift-wardrobe: #fffaf8;
         --drift-tabs: #f7d8e6;
         --drift-border: #553a6d;
         --drift-text: #5a3b70;
@@ -781,7 +814,7 @@
       #closet-screen[data-drift-level="2"] {
         --drift-accent: #58d7d2;
         --drift-stage: #d2f0eb;
-        --drift-wardrobe: #fffbed;
+        --drift-wardrobe: #fff9f8;
         --drift-tabs: #f7d2e8;
         --drift-border: #59446f;
         --drift-text: #5d3d72;
@@ -796,54 +829,54 @@
       }
 
       #closet-screen[data-drift-level="3"] {
-        --drift-accent: #3fd3d0;
-        --drift-stage: #c8efeb;
-        --drift-wardrobe: #fff9dc;
-        --drift-tabs: #f6bfe2;
+        --drift-accent: #55cfc8;
+        --drift-stage: #cdebe7;
+        --drift-wardrobe: #fff8f8;
+        --drift-tabs: #f3c9df;
         --drift-border: #644c79;
         --drift-text: #624075;
-        --drift-card-border: #f47bbc;
-        --drift-card-bg: #fff7ed;
-        --drift-card-hover: #ffeaf6;
-        --drift-selected-border: #f26cb5;
-        --drift-selected-bg: #ffebf5;
-        --drift-shadow: #f4b4d7;
+        --drift-card-border: #e88eb4;
+        --drift-card-bg: #fff5f7;
+        --drift-card-hover: #ffedf5;
+        --drift-selected-border: #df75aa;
+        --drift-selected-bg: #faeaf2;
+        --drift-shadow: #eebbd2;
         --drift-active-shadow: #529892;
         --drift-scene-tint-opacity: 0.075;
       }
 
       #closet-screen[data-drift-level="4"] {
-        --drift-accent: #20cfcc;
-        --drift-stage: #b8efeb;
-        --drift-wardrobe: #fff9d0;
-        --drift-tabs: #ff8fd2;
+        --drift-accent: #55c8c2;
+        --drift-stage: #c5e9e5;
+        --drift-wardrobe: #fff6f8;
+        --drift-tabs: #edb8d5;
         --drift-border: #73567f;
         --drift-text: #69447a;
-        --drift-card-border: #f96ebd;
-        --drift-card-bg: #fff8df;
-        --drift-card-hover: #ffe4f4;
-        --drift-selected-border: #ff60c2;
-        --drift-selected-bg: #ffe7f5;
-        --drift-shadow: #f4aad5;
+        --drift-card-border: #e9a1c0;
+        --drift-card-bg: #fff4f7;
+        --drift-card-hover: #ffebf4;
+        --drift-selected-border: #e77aaf;
+        --drift-selected-bg: #f9e8f1;
+        --drift-shadow: #e9b0cd;
         --drift-active-shadow: #5b9e97;
         --drift-scene-tint-opacity: 0.1;
       }
 
       #closet-screen[data-drift-level="5"] {
-        --drift-accent: #02cbca;
-        --drift-stage: #a9eeeb;
-        --drift-wardrobe: #faffc1;
-        --drift-tabs: #ff60c2;
+        --drift-accent: #4fc0ba;
+        --drift-stage: #bfe5e1;
+        --drift-wardrobe: #fff4f7;
+        --drift-tabs: #e9a9cc;
         --drift-border: #805a83;
         --drift-text: #70477d;
-        --drift-card-border: #ff60c2;
-        --drift-card-bg: #fff8dc;
-        --drift-card-hover: #ffe3f4;
-        --drift-selected-border: #ff60c2;
-        --drift-selected-bg: #ffe5f4;
-        --drift-shadow: #efa3d2;
+        --drift-card-border: #e593b8;
+        --drift-card-bg: #fff2f6;
+        --drift-card-hover: #ffeaf3;
+        --drift-selected-border: #e37bad;
+        --drift-selected-bg: #f8e6f0;
+        --drift-shadow: #e4a8c6;
         --drift-active-shadow: #62a49b;
-        --drift-scene-tint-opacity: 0.125;
+        --drift-scene-tint-opacity: 0.1;
       }
 
       #closet-screen .game-window {
@@ -854,7 +887,7 @@
         border-color: var(--drift-border);
         background: var(--drift-stage);
         box-shadow: 10px 12px 0 var(--drift-shadow);
-        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
+        transition: background-color 60s linear, border-color 60s linear, box-shadow 60s linear;
       }
 
       #closet-screen .help-button {
@@ -865,7 +898,7 @@
         border-color: var(--drift-border);
         background: var(--drift-wardrobe);
         box-shadow: 0 3px 0 var(--drift-shadow);
-        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
+        transition: background-color 60s linear, border-color 60s linear, box-shadow 60s linear;
       }
 
       .closet-wardrobe {
@@ -876,7 +909,7 @@
         border-radius: 10px;
         background: var(--drift-wardrobe);
         box-shadow: 7px 7px 0 var(--drift-shadow);
-        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
+        transition: background-color 60s linear, border-color 60s linear, box-shadow 60s linear;
       }
 
       .closet-tabs {
@@ -884,7 +917,7 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         border-bottom: 4px solid var(--drift-border);
         background: var(--drift-tabs);
-        transition: background-color 30s linear, border-color 30s linear;
+        transition: background-color 60s linear, border-color 60s linear;
       }
 
       .closet-tab {
@@ -897,7 +930,7 @@
         color: var(--drift-text);
         font-size: 0.78rem;
         font-weight: 900;
-        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear, color 30s linear;
+        transition: background-color 60s linear, border-color 60s linear, box-shadow 60s linear, color 60s linear;
       }
 
       .closet-tab:nth-child(3n) {
@@ -939,7 +972,7 @@
         border-radius: 8px;
         background: radial-gradient(var(--drift-card-dot) 1px, transparent 1px) 0 0 / 12px 12px,
           var(--drift-card-bg);
-        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
+        transition: background-color 60s linear, border-color 60s linear, box-shadow 60s linear;
       }
 
       .closet-item:hover {
@@ -967,7 +1000,7 @@
         font-size: 0.68rem;
         font-weight: 900;
         text-align: center;
-        transition: color 30s linear;
+        transition: color 60s linear;
       }
 
       .closet-item--none {
@@ -982,7 +1015,7 @@
         color: var(--drift-selected-border);
         font-size: 2.8rem;
         line-height: 1;
-        transition: color 30s linear;
+        transition: color 60s linear;
       }
 
       .closet-character {
@@ -998,7 +1031,7 @@
           linear-gradient(rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.24)),
           radial-gradient(ellipse at 70% 85%, #f7c0d7 0 9%, transparent 10%);*/
         background-color: var(--drift-stage);
-        transition: background-color 30s linear;
+        transition: background-color 60s linear;
       }
 
       .closet-character::before {
@@ -1009,7 +1042,7 @@
         content: "";
         opacity: var(--drift-scene-tint-opacity);
         pointer-events: none;
-        transition: opacity 30s linear;
+        transition: opacity 60s linear;
       }
 
       .closet-character__title {
@@ -1021,7 +1054,7 @@
         margin: 0;
         color: var(--drift-text);
         font-size: 0.78rem;
-        transition: color 30s linear;
+        transition: color 60s linear;
       }
 
       .closet-character__stage {
@@ -1317,11 +1350,15 @@
       }
 
       .closet-suggestion__actions button {
-        width: 112px;
-        padding: 10px 18px;
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 180px;
+        min-height: 44px;
+        padding: 10px 12px;
         border: 2px solid #54356b;
         border-radius: 7px;
         font-weight: 900;
+        line-height: 1.2;
       }
 
       .closet-suggestion__close {
@@ -1419,13 +1456,13 @@
         padding: 12px 18px;
         border-top: 0;
         background: var(--drift-stage);
-        transition: background-color 30s linear;
+        transition: background-color 60s linear;
       }
 
       #closet-screen .continue-button,
       #closet-screen .back-button {
         border-color: var(--drift-border);
-        transition: background-color 30s linear, border-color 30s linear, color 30s linear;
+        transition: background-color 60s linear, border-color 60s linear, color 60s linear;
       }
 
       #closet-screen .continue-button {
@@ -1580,7 +1617,10 @@
         <div class="game-window">
           <header class="window-bar">
             <p class="window-bar__title pixel-font">Thrift Drift — Player Setup</p>
-            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-bar__actions">
+              <button class="help-button" type="button" aria-label="Show game instructions">?</button>
+              <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
           </header>
           <div class="setup-content">
             <p class="step-kicker">Before you begin</p>
@@ -1592,7 +1632,7 @@
               <p class="player-name-note" id="player-name-note">You can change it later by starting again.</p>
               <p class="storage-error" id="name-storage-error" role="alert" hidden></p>
               <footer class="setup-footer">
-                <button class="back-button" id="back-to-title" type="button">Back</button>
+                <button class="back-button" id="back-to-instructions" type="button">← Back to instructions</button>
                 <button class="continue-button" type="submit">Continue <span aria-hidden="true">→</span></button>
               </footer>
             </form>
@@ -1604,7 +1644,10 @@
         <div class="game-window">
           <header class="window-bar">
             <p class="window-bar__title pixel-font">Thrift Drift — How to Play</p>
-            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-bar__actions">
+              <button class="help-button" type="button" aria-label="Show game instructions">?</button>
+              <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
           </header>
           <div class="instructions-content">
             <p class="step-kicker">How to play</p>
@@ -1614,9 +1657,13 @@
               <li>Visit the closet to style your character with dresses, tops, jeans, skirts, shoes, and accessories.</li>
               <li>See your finished look when you're done styling.</li>
             </ol>
+            <div class="instructions-help-hint">
+              <span class="instructions-help-hint__icon" aria-hidden="true">?</span>
+              <p>Forgot these instructions? Click the help button in the top-right corner to see them again.</p>
+            </div>
             <footer class="setup-footer">
-              <button class="back-button" id="back-to-name-from-instructions" type="button">← Back</button>
-              <button class="continue-button" id="continue-to-skin" type="button">Continue <span aria-hidden="true">→</span></button>
+              <button class="back-button" id="back-to-title-from-instructions" type="button">← Back to title</button>
+              <button class="continue-button" id="continue-to-name" type="button">Continue <span aria-hidden="true">→</span></button>
             </footer>
           </div>
         </div>
@@ -1746,13 +1793,13 @@
 
       <div class="closet-suggestion" id="closet-suggestion" hidden>
         <section class="closet-suggestion__window" role="dialog" aria-modal="true" aria-labelledby="closet-suggestion-message">
-          <button class="closet-suggestion__close" id="closet-suggestion-close" type="button" aria-label="No, close suggestion" hidden>×</button>
+          <button class="closet-suggestion__close" id="closet-suggestion-close" type="button" aria-label="No thanks, close suggestion" hidden>×</button>
           <p class="closet-suggestion__message" id="closet-suggestion-message"></p>
           <img class="closet-suggestion__image" id="closet-suggestion-image" alt="">
           <p class="closet-suggestion__name" id="closet-suggestion-name"></p>
           <div class="closet-suggestion__actions">
-            <button class="closet-suggestion__yes" id="closet-suggestion-yes" type="button">Yes</button>
-            <button class="closet-suggestion__no" id="closet-suggestion-no" type="button">No</button>
+            <button class="closet-suggestion__yes" id="closet-suggestion-yes" type="button">I'll try it!</button>
+            <button class="closet-suggestion__no" id="closet-suggestion-no" type="button">No thanks</button>
           </div>
         </section>
       </div>
@@ -1845,6 +1892,7 @@
       const closetSuggestionImage = document.querySelector("#closet-suggestion-image");
       const closetSuggestionName = document.querySelector("#closet-suggestion-name");
       const closetSuggestionClose = document.querySelector("#closet-suggestion-close");
+      const closetSuggestionYes = document.querySelector("#closet-suggestion-yes");
       const closetSuggestionNo = document.querySelector("#closet-suggestion-no");
       const closetItems = document.querySelector("#closet-items");
       const swatchGrid = document.querySelector("#swatch-grid");
@@ -1943,20 +1991,8 @@
 
       document.querySelector("#start-button").addEventListener("click", () => {
         startScreen.hidden = true;
-        nameScreen.hidden = false;
-        try {
-          playerNameInput.value = window.ThriftDrift.getPlayerName();
-          nameStorageError.hidden = true;
-        } catch (error) {
-          console.error("Could not read the saved player name", error);
-          nameStorageError.textContent = "Saved names are unavailable in this browser. You can enter a name and try to continue.";
-          nameStorageError.hidden = false;
-        }
-        playerNameInput.focus();
-      });
-
-      playerNameInput.addEventListener("input", () => {
-        playerNameInput.setCustomValidity("");
+        instructionsScreen.hidden = false;
+        instructionsTitle.focus();
       });
 
       document.querySelector("#player-name-form").addEventListener("submit", (event) => {
@@ -1981,26 +2017,38 @@
         playerNameInput.value = playerName;
         nameStorageError.hidden = true;
         nameScreen.hidden = true;
-        instructionsScreen.hidden = false;
-        instructionsTitle.focus();
-      });
-
-      document.querySelector("#back-to-name-from-instructions").addEventListener("click", () => {
-        instructionsScreen.hidden = true;
-        nameScreen.hidden = false;
-        playerNameInput.focus();
-      });
-
-      document.querySelector("#continue-to-skin").addEventListener("click", () => {
-        instructionsScreen.hidden = true;
         skinScreen.hidden = false;
         skinTitle.focus();
       });
 
-      document.querySelector("#back-to-title").addEventListener("click", () => {
-        nameScreen.hidden = true;
+      playerNameInput.addEventListener("input", () => {
+        playerNameInput.setCustomValidity("");
+      });
+
+      document.querySelector("#back-to-title-from-instructions").addEventListener("click", () => {
+        instructionsScreen.hidden = true;
         startScreen.hidden = false;
         document.querySelector("#start-button").focus();
+      });
+
+      document.querySelector("#continue-to-name").addEventListener("click", () => {
+        instructionsScreen.hidden = true;
+        nameScreen.hidden = false;
+        try {
+          playerNameInput.value = window.ThriftDrift.getPlayerName();
+          nameStorageError.hidden = true;
+        } catch (error) {
+          console.error("Could not read the saved player name", error);
+          nameStorageError.textContent = "Saved names are unavailable in this browser. You can enter a name and try to continue.";
+          nameStorageError.hidden = false;
+        }
+        playerNameInput.focus();
+      });
+
+      document.querySelector("#back-to-instructions").addEventListener("click", () => {
+        nameScreen.hidden = true;
+        instructionsScreen.hidden = false;
+        instructionsTitle.focus();
       });
 
       document.querySelector("#back-to-name").addEventListener("click", () => {
@@ -2121,10 +2169,10 @@
       ];
 
       const closetCategoryIds = closetCategories.map((category) => category.id);
-      const CLOSET_COLOR_DRIFT_DELAY_MS = 180000;
-      const CLOSET_COLOR_DRIFT_INTERACTION_THRESHOLD = 12;
-      const CLOSET_COLOR_DRIFT_STEP_MS = 30000;
-      const CLOSET_COLOR_DRIFT_CHECK_MS = 10000;
+      const CLOSET_COLOR_DRIFT_DELAY_MS = 240000;
+      const CLOSET_COLOR_DRIFT_INTERACTION_THRESHOLD = 18;
+      const CLOSET_COLOR_DRIFT_STEP_MS = 60000;
+      const CLOSET_COLOR_DRIFT_CHECK_MS = 15000;
       const closetSelection = {
         dress: null,
         shirt: null,
@@ -2142,30 +2190,35 @@
       let closetDriftStartedAt = null;
       let closetDriftLevel = 0;
       let closetDriftTimer = null;
-      let closetClicksSinceSuggestion = 0;
+      let closetAssetClicksSinceSuggestion = 0;
+      let closetAssetClicksUntilSuggestion = 4 + Math.floor(Math.random() * 3);
       let closetSuggestionCount = 0;
-      let hasShownClosetSuggestion = false;
       const originalClosetSelection = Object.fromEntries(closetCategoryIds.map((categoryId) => [categoryId, null]));
       const suggestionInfluencedCategories = new Set();
       let suggestionReturnFocus = null;
       let suggestedClosetItem = null;
       let suggestedClosetCategory = null;
+      const closetSuggestionButtonLabels = {
+        yes: ["I'll try it!", "Thanks, I like this idea!", "Let's give it a try!"],
+        no: ["No thanks", "Next time!", "I'll keep my pick"]
+      };
+      const lastClosetSuggestionButtonLabels = { yes: null, no: null };
       const closetSuggestionMessages = {
         1: [
-          "This would also look amazing!",
-          "You would also like this.",
-          "Here's another option.",
-          "Take a peek at this."
+          "Love your current pick! How do you feel about this with your color palette?",
+          "Your choice has a lovely feel. Want to see another option beside it?",
+          "I like what you've chosen! This could add a fun little twist to the look.",
+          "Your pick is still here if you'd rather keep it—what do you think of this one?"
         ],
         2: [
-          "This would fit your style more.",
-          "Why don't you try this instead?",
-          "You should consider this one."
+          "Your current selection is lovely. This might bring the colors together even more—want to try it?",
+          "I hear you on your choice! This could be a nice match too, and you can always switch back.",
+          "This option could complement your look in a fresh way. Your original pick is yours to keep, though!"
         ],
         3: [
-          "Pick this one instead.",
-          "This is the one you should choose.",
-          "Go with this one instead."
+          "I love the direction you've chosen. This option might add a little extra harmony—would you like to give it a try? You can always return to your original.",
+          "Your current pick has its own charm! Here's another possibility that could work beautifully with your colors. The final choice is always yours.",
+          "You've put together a lovely look. This could be a fun alternative to compare, and you can keep your original selection if you prefer it."
         ]
       };
       const lastClosetSuggestionMessage = {};
@@ -2177,6 +2230,14 @@
         const message = options[Math.floor(Math.random() * options.length)];
         lastClosetSuggestionMessage[stage] = message;
         return message;
+      }
+
+      function chooseClosetSuggestionButtonLabel(choice) {
+        const labels = closetSuggestionButtonLabels[choice];
+        const options = labels.filter((label) => label !== lastClosetSuggestionButtonLabels[choice]);
+        const label = options[Math.floor(Math.random() * options.length)];
+        lastClosetSuggestionButtonLabels[choice] = label;
+        return label;
       }
 
       function updateClosetColorDrift() {
@@ -2233,10 +2294,10 @@
       function showClosetSuggestion(categoryId, selectedItem) {
         const category = closetCategories.find((entry) => entry.id === categoryId);
         const alternatives = category?.items.filter((item) => item.id !== selectedItem.id) || [];
-        if (alternatives.length === 0) return;
+        if (alternatives.length === 0) return false;
 
         closetSuggestionCount += 1;
-        const stage = closetSuggestionCount <= 2 ? 1 : closetSuggestionCount <= 4 ? 2 : 3;
+        const stage = closetSuggestionCount % 6 === 0 ? 3 : closetSuggestionCount % 2 === 0 ? 2 : 1;
         suggestedClosetItem = alternatives[Math.floor(Math.random() * alternatives.length)];
         suggestedClosetCategory = categoryId;
         closetSuggestion.dataset.stage = String(stage);
@@ -2244,24 +2305,30 @@
         closetSuggestionImage.src = suggestedClosetItem.image;
         closetSuggestionImage.alt = suggestedClosetItem.name;
         closetSuggestionName.textContent = suggestedClosetItem.name;
-        closetSuggestionNo.hidden = stage > 1;
+        closetSuggestionYes.textContent = chooseClosetSuggestionButtonLabel("yes");
+        closetSuggestionNo.textContent = chooseClosetSuggestionButtonLabel("no");
+        closetSuggestionNo.hidden = stage === 3;
         closetSuggestionClose.hidden = stage === 1;
         closetSuggestion.hidden = false;
-        (stage === 1 ? closetSuggestionNo : closetSuggestionClose).focus();
+        (stage === 3 ? closetSuggestionClose : closetSuggestionNo).focus();
+        return true;
       }
 
-      function recordClosetInteraction(categoryId, returnFocus = null, selectedItem = null) {
+      function recordClosetInteraction(returnFocus = null) {
         closetColorDriftInteractions += 1;
         updateClosetColorDrift();
-        closetClicksSinceSuggestion += 1;
         suggestionReturnFocus = returnFocus
           || closetItems.querySelector(".closet-item.is-selected")
           || document.querySelector(".closet-tab.is-active");
-        if (selectedItem && (!hasShownClosetSuggestion || closetClicksSinceSuggestion >= 2)) {
-          closetClicksSinceSuggestion = 0;
-          hasShownClosetSuggestion = true;
-          showClosetSuggestion(categoryId, selectedItem);
-        }
+      }
+
+      function recordClosetAssetTry(categoryId, selectedItem, previousSelection) {
+        if (!selectedItem || selectedItem.id === previousSelection?.id) return;
+        closetAssetClicksSinceSuggestion += 1;
+        if (closetAssetClicksSinceSuggestion < closetAssetClicksUntilSuggestion) return;
+        if (!showClosetSuggestion(categoryId, selectedItem)) return;
+        closetAssetClicksSinceSuggestion = 0;
+        closetAssetClicksUntilSuggestion = 4 + Math.floor(Math.random() * 3);
       }
 
       function snapshotClosetSelection() {
@@ -2363,7 +2430,8 @@
         const previousSelection = snapshotClosetSelection();
         applyClosetItem(categoryId, item);
         recordHumanClosetChoice(previousSelection, categoryId);
-        recordClosetInteraction(categoryId, null, closetSelection[categoryId]);
+        recordClosetInteraction();
+        recordClosetAssetTry(categoryId, closetSelection[categoryId], previousSelection[categoryId]);
       }
 
       function clearClosetCategory(categoryId) {
@@ -2372,7 +2440,7 @@
         renderClosetOutfit();
         renderClosetItems(activeClosetCategory);
         recordHumanClosetChoice(previousSelection, categoryId);
-        recordClosetInteraction(categoryId);
+        recordClosetInteraction();
       }
 
       function renderClosetItems(categoryId) {
@@ -2433,7 +2501,7 @@
             tab.addEventListener("click", () => {
               activeClosetCategory = category.id;
               renderClosetItems(category.id);
-              recordClosetInteraction(category.id, tab);
+              recordClosetInteraction(tab);
             });
             tabs.append(tab);
           });
@@ -2505,7 +2573,7 @@
         suggestionReturnFocus?.focus();
       }
 
-      document.querySelector("#closet-suggestion-yes").addEventListener("click", () => {
+      closetSuggestionYes.addEventListener("click", () => {
         if (suggestedClosetItem && suggestedClosetCategory) {
           const previousSelection = snapshotClosetSelection();
           applyClosetItem(suggestedClosetCategory, suggestedClosetItem);
