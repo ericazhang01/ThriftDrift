@@ -162,6 +162,12 @@
         font-size: clamp(0.72rem, 2vw, 0.95rem);
       }
 
+      .window-bar__actions {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
       .window-controls {
         display: flex;
         gap: 7px;
@@ -464,6 +470,73 @@
         background: #9ce7de;
       }
 
+      .help-button {
+        display: grid;
+        width: 38px;
+        height: 38px;
+        place-items: center;
+        padding: 0;
+        border: 2px solid #54356b;
+        border-radius: 50%;
+        background: #fff4f8;
+        box-shadow: 0 3px 0 #d98db1;
+        color: #54356b;
+        font-size: 1.1rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .help-button:hover {
+        background: #ffe4ef;
+      }
+
+      .help-dialog {
+        position: fixed;
+        inset: 0;
+        margin: auto;
+        width: min(460px, calc(100% - 32px));
+        max-height: min(90svh, 620px);
+        overflow: auto;
+        padding: 28px;
+        border: 4px solid #54356b;
+        border-radius: 12px;
+        background: #fffaf8;
+        box-shadow: 7px 7px 0 #d74791;
+        color: #38244f;
+      }
+
+      .help-dialog::backdrop {
+        background: rgb(38 25 48 / 62%);
+      }
+
+      .help-dialog__close {
+        position: absolute;
+        top: 8px;
+        right: 8px;
+        display: grid;
+        width: 32px;
+        height: 32px;
+        place-items: center;
+        padding: 0;
+        border: 2px solid #54356b;
+        border-radius: 50%;
+        background: #fff4f8;
+        color: #54356b;
+        font-size: 1.1rem;
+        font-weight: 900;
+        line-height: 1;
+      }
+
+      .help-dialog .step-title {
+        padding-right: 22px;
+        font-size: clamp(1.45rem, 4vw, 2rem);
+      }
+
+      .help-dialog .instructions-list {
+        gap: 12px;
+        margin-top: 20px;
+      }
+
       .placeholder-content {
         min-height: 440px;
         display: grid;
@@ -500,6 +573,32 @@
 
       .welcome-content .step-description {
         max-width: 48ch;
+      }
+
+      .instructions-content {
+        display: flex;
+        min-height: 440px;
+        flex-direction: column;
+        padding: clamp(20px, 4vw, 38px);
+      }
+
+      .instructions-list {
+        display: grid;
+        gap: 18px;
+        max-width: 62ch;
+        margin: 8px 0 0;
+        padding-left: 1.5em;
+        color: #705e75;
+        line-height: 1.6;
+      }
+
+      .instructions-list li {
+        padding-left: 5px;
+      }
+
+      #instructions-screen .setup-footer {
+        margin-top: auto;
+        padding-top: 30px;
       }
 
       .final-content {
@@ -575,7 +674,8 @@
       .final-outfit-title {
         margin: 0;
         padding: 10px 8px;
-        background: #d7eee9;
+        background: var(--drift-stage);
+        transition: background-color 30s linear;
         color: #54356b;
         font-size: clamp(0.65rem, 1.6vw, 0.9rem);
         text-align: center;
@@ -634,93 +734,170 @@
         display: grid;
         grid-template-columns: minmax(300px, 430px) minmax(360px, 1fr);
         min-height: 680px;
-        background: #d7eee9;
+        background: var(--drift-stage);
+        transition: background-color 30s linear;
       }
 
       #closet-screen {
         min-height: 100svh;
         place-items: stretch;
         padding: 0;
-        background: #d7eee9;
-                --drift-accent: #75d7d0;
+        background: var(--drift-stage);
+        --drift-accent: #75d7d0;
         --drift-stage: #d7eee9;
-        --drift-wardrobe: rgba(255, 250, 248, 0.96);
+        --drift-wardrobe: #fffaf8;
         --drift-tabs: #f7d7e5;
+        --drift-border: #54356b;
+        --drift-text: #59396e;
+        --drift-card-border: #e88eb4;
+        --drift-card-bg: #fff4f6;
+        --drift-card-dot: #f6c6d9;
+        --drift-card-hover: #ffedf5;
+        --drift-selected-border: #d74791;
+        --drift-selected-bg: #ffedf5;
+        --drift-shadow: #f4c1d6;
+        --drift-active-shadow: #438b89;
+        --drift-scene-tint: #02cbca;
+        --drift-scene-tint-opacity: 0;
       }
 
       #closet-screen[data-drift-level="1"] {
-        --drift-accent: #76e4d6;
-        --drift-stage: #d9f0e2;
-        --drift-wardrobe: #fff3f5;
-        --drift-tabs: #ffc9e1;
+        --drift-accent: #70d8d2;
+        --drift-stage: #d6efeb;
+        --drift-wardrobe: #fffaf5;
+        --drift-tabs: #f7d8e6;
+        --drift-border: #553a6d;
+        --drift-text: #5a3b70;
+        --drift-card-border: #e994ba;
+        --drift-card-bg: #fff5f6;
+        --drift-card-hover: #ffedf5;
+        --drift-selected-border: #d94d98;
+        --drift-selected-bg: #ffedf5;
+        --drift-shadow: #f4c5d9;
+        --drift-active-shadow: #478d8a;
+        --drift-scene-tint-opacity: 0.025;
       }
 
       #closet-screen[data-drift-level="2"] {
-        --drift-accent: #78ebc0;
-        --drift-stage: #e3f0b9;
-        --drift-wardrobe: #ffeaf4;
-        --drift-tabs: #ffadd7;
+        --drift-accent: #58d7d2;
+        --drift-stage: #d2f0eb;
+        --drift-wardrobe: #fffbed;
+        --drift-tabs: #f7d2e8;
+        --drift-border: #59446f;
+        --drift-text: #5d3d72;
+        --drift-card-border: #ef91c0;
+        --drift-card-bg: #fff6f5;
+        --drift-card-hover: #fff0f8;
+        --drift-selected-border: #eb71b5;
+        --drift-selected-bg: #ffedf5;
+        --drift-shadow: #f5bddc;
+        --drift-active-shadow: #4d918b;
+        --drift-scene-tint-opacity: 0.05;
       }
 
       #closet-screen[data-drift-level="3"] {
-        --drift-accent: #b7ee65;
-        --drift-stage: #f0e8a7;
-        --drift-wardrobe: #ffe0f0;
-        --drift-tabs: #ff8ac9;
+        --drift-accent: #3fd3d0;
+        --drift-stage: #c8efeb;
+        --drift-wardrobe: #fff9dc;
+        --drift-tabs: #f6bfe2;
+        --drift-border: #644c79;
+        --drift-text: #624075;
+        --drift-card-border: #f47bbc;
+        --drift-card-bg: #fff7ed;
+        --drift-card-hover: #ffeaf6;
+        --drift-selected-border: #f26cb5;
+        --drift-selected-bg: #ffebf5;
+        --drift-shadow: #f4b4d7;
+        --drift-active-shadow: #529892;
+        --drift-scene-tint-opacity: 0.075;
       }
 
       #closet-screen[data-drift-level="4"] {
-        --drift-accent: #ffcf52;
-        --drift-stage: #f8d991;
-        --drift-wardrobe: #ffd3ec;
-        --drift-tabs: #ff68b5;
+        --drift-accent: #20cfcc;
+        --drift-stage: #b8efeb;
+        --drift-wardrobe: #fff9d0;
+        --drift-tabs: #ff8fd2;
+        --drift-border: #73567f;
+        --drift-text: #69447a;
+        --drift-card-border: #f96ebd;
+        --drift-card-bg: #fff8df;
+        --drift-card-hover: #ffe4f4;
+        --drift-selected-border: #ff60c2;
+        --drift-selected-bg: #ffe7f5;
+        --drift-shadow: #f4aad5;
+        --drift-active-shadow: #5b9e97;
+        --drift-scene-tint-opacity: 0.1;
       }
 
       #closet-screen[data-drift-level="5"] {
-        --drift-accent: #ff9fc9;
-        --drift-stage: #ffc7d9;
-        --drift-wardrobe: #ffbce3;
-        --drift-tabs: #ed49a4;
+        --drift-accent: #02cbca;
+        --drift-stage: #a9eeeb;
+        --drift-wardrobe: #faffc1;
+        --drift-tabs: #ff60c2;
+        --drift-border: #805a83;
+        --drift-text: #70477d;
+        --drift-card-border: #ff60c2;
+        --drift-card-bg: #fff8dc;
+        --drift-card-hover: #ffe3f4;
+        --drift-selected-border: #ff60c2;
+        --drift-selected-bg: #ffe5f4;
+        --drift-shadow: #efa3d2;
+        --drift-active-shadow: #62a49b;
+        --drift-scene-tint-opacity: 0.125;
       }
 
       #closet-screen .game-window {
+        position: relative;
         width: 100%;
         min-height: 100svh;
         overflow: visible;
-        border: 0;
-        border-radius: 0;
+        border-color: var(--drift-border);
         background: var(--drift-stage);
-        box-shadow: none;
+        box-shadow: 10px 12px 0 var(--drift-shadow);
+        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
+      }
+
+      #closet-screen .help-button {
+        position: absolute;
+        z-index: 2;
+        top: 14px;
+        right: 14px;
+        border-color: var(--drift-border);
+        background: var(--drift-wardrobe);
+        box-shadow: 0 3px 0 var(--drift-shadow);
+        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
       }
 
       .closet-wardrobe {
         min-width: 0;
         margin: 18px 0 18px 18px;
         overflow: hidden;
-        border: 3px solid #54356b;
+        border: 3px solid var(--drift-border);
         border-radius: 10px;
         background: var(--drift-wardrobe);
-        box-shadow: 7px 7px 0 rgba(84, 53, 107, 0.14);
-        transition: background-color 240ms ease;
+        box-shadow: 7px 7px 0 var(--drift-shadow);
+        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
       }
 
       .closet-tabs {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        border-bottom: 4px solid #54356b;
+        border-bottom: 4px solid var(--drift-border);
         background: var(--drift-tabs);
+        transition: background-color 30s linear, border-color 30s linear;
       }
 
       .closet-tab {
         min-height: 62px;
         padding: 8px 6px;
         border: 0;
-        border-right: 2px solid #54356b;
-        border-bottom: 2px solid #54356b;
-        background: #fff7f5;
-        color: #59396e;
+        border-right: 2px solid var(--drift-border);
+        border-bottom: 2px solid var(--drift-border);
+        background: var(--drift-wardrobe);
+        color: var(--drift-text);
         font-size: 0.78rem;
         font-weight: 900;
+        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear, color 30s linear;
       }
 
       .closet-tab:nth-child(3n) {
@@ -732,14 +909,13 @@
       }
 
       .closet-tab:hover {
-        background: #ffeaf2;
+        background: var(--drift-card-hover);
       }
 
       .closet-tab.is-active {
         background: var(--drift-accent);
-        box-shadow: inset 0 -5px 0 #438b89;
+        box-shadow: inset 0 -5px 0 var(--drift-active-shadow);
         color: #38244f;
-        transition: background-color 240ms ease;
       }
 
       .closet-items {
@@ -759,23 +935,23 @@
         place-items: center;
         overflow: hidden;
         padding: 8px;
-        border: 2px dashed #e88eb4;
+        border: 2px dashed var(--drift-card-border);
         border-radius: 8px;
-        background:
-          radial-gradient(#f6c6d9 1px, transparent 1px) 0 0 / 12px 12px,
-          #fff4f6;
+        background: radial-gradient(var(--drift-card-dot) 1px, transparent 1px) 0 0 / 12px 12px,
+          var(--drift-card-bg);
+        transition: background-color 30s linear, border-color 30s linear, box-shadow 30s linear;
       }
 
       .closet-item:hover {
         border-style: solid;
-        border-color: #d74791;
-        background-color: #ffedf5;
+        border-color: var(--drift-selected-border);
+        background-color: var(--drift-card-hover);
       }
 
       .closet-item.is-selected {
-        border: 3px solid #d74791;
-        background: #ffedf5;
-        box-shadow: 3px 3px 0 #f4c1d6;
+        border: 3px solid var(--drift-selected-border);
+        background: var(--drift-selected-bg);
+        box-shadow: 3px 3px 0 var(--drift-shadow);
       }
 
       .closet-item img {
@@ -787,10 +963,11 @@
 
       .closet-item__name {
         min-height: 18px;
-        color: #59396e;
+        color: var(--drift-text);
         font-size: 0.68rem;
         font-weight: 900;
         text-align: center;
+        transition: color 30s linear;
       }
 
       .closet-item--none {
@@ -802,9 +979,10 @@
         content: "×";
         display: block;
         margin-bottom: 5px;
-        color: #d74791;
+        color: var(--drift-selected-border);
         font-size: 2.8rem;
         line-height: 1;
+        transition: color 30s linear;
       }
 
       .closet-character {
@@ -820,7 +998,18 @@
           linear-gradient(rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.24)),
           radial-gradient(ellipse at 70% 85%, #f7c0d7 0 9%, transparent 10%);*/
         background-color: var(--drift-stage);
-        transition: background-color 240ms ease;
+        transition: background-color 30s linear;
+      }
+
+      .closet-character::before {
+        position: absolute;
+        z-index: 1;
+        inset: 0;
+        background: var(--drift-scene-tint);
+        content: "";
+        opacity: var(--drift-scene-tint-opacity);
+        pointer-events: none;
+        transition: opacity 30s linear;
       }
 
       .closet-character__title {
@@ -830,12 +1019,14 @@
         left: 14px;
         max-width: calc(100% - 28px);
         margin: 0;
-        color: #59396e;
+        color: var(--drift-text);
         font-size: 0.78rem;
+        transition: color 30s linear;
       }
 
       .closet-character__stage {
         position: relative;
+        z-index: 2;
         width: min(470px, 96%, 57.8svh);
         aspect-ratio: 47 / 62;
       }
@@ -1227,7 +1418,23 @@
         gap: 12px;
         padding: 12px 18px;
         border-top: 0;
-        background: #d7eee9;
+        background: var(--drift-stage);
+        transition: background-color 30s linear;
+      }
+
+      #closet-screen .continue-button,
+      #closet-screen .back-button {
+        border-color: var(--drift-border);
+        transition: background-color 30s linear, border-color 30s linear, color 30s linear;
+      }
+
+      #closet-screen .continue-button {
+        background: var(--drift-accent);
+      }
+
+      #closet-screen .back-button {
+        background: var(--drift-wardrobe);
+        color: var(--drift-text);
       }
 
       .closet-footer > button {
@@ -1393,11 +1600,36 @@
         </div>
       </section>
 
+      <section class="setup-screen" id="instructions-screen" aria-labelledby="instructions-title" hidden>
+        <div class="game-window">
+          <header class="window-bar">
+            <p class="window-bar__title pixel-font">Thrift Drift — How to Play</p>
+            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+          </header>
+          <div class="instructions-content">
+            <p class="step-kicker">How to play</p>
+            <h2 class="step-title" id="instructions-title" tabindex="-1">Create your look in three steps</h2>
+            <ol class="instructions-list">
+              <li>Customize your character by choosing a skin tone and hair color.</li>
+              <li>Visit the closet to style your character with dresses, tops, jeans, skirts, shoes, and accessories.</li>
+              <li>See your finished look when you're done styling.</li>
+            </ol>
+            <footer class="setup-footer">
+              <button class="back-button" id="back-to-name-from-instructions" type="button">← Back</button>
+              <button class="continue-button" id="continue-to-skin" type="button">Continue <span aria-hidden="true">→</span></button>
+            </footer>
+          </div>
+        </div>
+      </section>
+
       <section class="setup-screen" id="skin-screen" aria-labelledby="skin-title" hidden>
         <div class="game-window">
           <header class="window-bar">
             <p class="window-bar__title pixel-font">Thrift Drift — Closet Setup</p>
-            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-bar__actions">
+              <button class="help-button" type="button" aria-label="Show game instructions">?</button>
+              <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
           </header>
           <div class="setup-content">
             <p class="step-kicker">Your character · Step 1</p>
@@ -1428,7 +1660,10 @@
         <div class="game-window">
           <header class="window-bar">
             <p class="window-bar__title pixel-font">Thrift Drift — Closet Setup</p>
-            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-bar__actions">
+              <button class="help-button" type="button" aria-label="Show game instructions">?</button>
+              <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
           </header>
           <div class="setup-content">
             <p class="step-kicker">Your character · STEP 2</p>
@@ -1462,7 +1697,10 @@
         <div class="game-window">
           <header class="window-bar">
             <p class="window-bar__title pixel-font">Thrift Drift — Closet Setup</p>
-            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-bar__actions">
+              <button class="help-button" type="button" aria-label="Show game instructions">?</button>
+              <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
           </header>
           <div class="welcome-content">
             <p class="step-kicker">Customization complete</p>
@@ -1478,6 +1716,7 @@
 
       <section class="setup-screen" id="closet-screen" aria-labelledby="closet-title" hidden>
         <div class="game-window">
+          <button class="help-button" type="button" aria-label="Show game instructions">?</button>
           <div class="closet-content">
             <div class="closet-wardrobe">
               <nav class="closet-tabs" id="closet-tabs" aria-label="Clothing categories"></nav>
@@ -1522,7 +1761,10 @@
         <div class="game-window">
           <header class="window-bar">
             <p class="window-bar__title pixel-font">Thrift Drift — The Final Look</p>
-            <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            <div class="window-bar__actions">
+              <button class="help-button" type="button" aria-label="Show game instructions">?</button>
+              <div class="window-controls" aria-hidden="true"><span></span><span></span><span></span></div>
+            </div>
           </header>
           <div class="final-content">
             <div class="final-heading">
@@ -1552,6 +1794,17 @@
           </div>
         </div>
       </section>
+
+      <dialog class="help-dialog" id="help-dialog" aria-labelledby="help-dialog-title">
+        <button class="help-dialog__close" id="close-help-dialog" type="button" aria-label="Close instructions" autofocus>×</button>
+        <p class="step-kicker">Quick reminder</p>
+        <h2 class="step-title" id="help-dialog-title">How to play</h2>
+        <ol class="instructions-list">
+          <li>Customize your character by choosing a skin tone and hair color.</li>
+          <li>Visit the closet to style your character with dresses, tops, jeans, skirts, shoes, and accessories.</li>
+          <li>See your finished look when you're done styling.</li>
+        </ol>
+      </dialog>
     </main>
 
     <script>
@@ -1578,6 +1831,9 @@
 
       const startScreen = document.querySelector("#start-screen");
       const nameScreen = document.querySelector("#name-screen");
+      const instructionsScreen = document.querySelector("#instructions-screen");
+      const helpButtons = document.querySelectorAll(".help-button");
+      const helpDialog = document.querySelector("#help-dialog");
       const skinScreen = document.querySelector("#skin-screen");
       const hairScreen = document.querySelector("#hair-screen");
       const welcomeScreen = document.querySelector("#welcome-screen");
@@ -1597,6 +1853,7 @@
       const previewHair = document.querySelector("#preview-hair");
       const playerNameInput = document.querySelector("#player-name");
       const nameStorageError = document.querySelector("#name-storage-error");
+      const instructionsTitle = document.querySelector("#instructions-title");
       const skinTitle = document.querySelector("#skin-title");
       const hairTitle = document.querySelector("#hair-title");
       const welcomeTitle = document.querySelector("#welcome-title");
@@ -1724,6 +1981,18 @@
         playerNameInput.value = playerName;
         nameStorageError.hidden = true;
         nameScreen.hidden = true;
+        instructionsScreen.hidden = false;
+        instructionsTitle.focus();
+      });
+
+      document.querySelector("#back-to-name-from-instructions").addEventListener("click", () => {
+        instructionsScreen.hidden = true;
+        nameScreen.hidden = false;
+        playerNameInput.focus();
+      });
+
+      document.querySelector("#continue-to-skin").addEventListener("click", () => {
+        instructionsScreen.hidden = true;
         skinScreen.hidden = false;
         skinTitle.focus();
       });
@@ -1738,6 +2007,18 @@
         skinScreen.hidden = true;
         nameScreen.hidden = false;
         playerNameInput.focus();
+      });
+
+      let helpTrigger = null;
+      helpButtons.forEach((button) => {
+        button.addEventListener("click", () => {
+          helpTrigger = button;
+          helpDialog.showModal();
+        });
+      });
+      document.querySelector("#close-help-dialog").addEventListener("click", () => helpDialog.close());
+      helpDialog.addEventListener("close", () => {
+        helpTrigger?.focus();
       });
 
       document.querySelector("#continue-button").addEventListener("click", () => {
@@ -1840,6 +2121,10 @@
       ];
 
       const closetCategoryIds = closetCategories.map((category) => category.id);
+      const CLOSET_COLOR_DRIFT_DELAY_MS = 180000;
+      const CLOSET_COLOR_DRIFT_INTERACTION_THRESHOLD = 12;
+      const CLOSET_COLOR_DRIFT_STEP_MS = 30000;
+      const CLOSET_COLOR_DRIFT_CHECK_MS = 10000;
       const closetSelection = {
         dress: null,
         shirt: null,
@@ -1850,6 +2135,13 @@
       };
       let activeClosetCategory = "dress";
       let closetInitialized = false;
+      let closetColorDriftInteractions = 0;
+      let closetActiveTimeMs = 0;
+      let closetEnteredAt = null;
+      let closetDriftElapsedMs = 0;
+      let closetDriftStartedAt = null;
+      let closetDriftLevel = 0;
+      let closetDriftTimer = null;
       let closetClicksSinceSuggestion = 0;
       let closetSuggestionCount = 0;
       let hasShownClosetSuggestion = false;
@@ -1887,6 +2179,57 @@
         return message;
       }
 
+      function updateClosetColorDrift() {
+        if (closetEnteredAt === null) return;
+
+        const now = performance.now();
+        const activeClosetTime = closetActiveTimeMs + now - closetEnteredAt;
+        if (
+          closetDriftStartedAt === null
+          && (activeClosetTime >= CLOSET_COLOR_DRIFT_DELAY_MS
+            || closetColorDriftInteractions >= CLOSET_COLOR_DRIFT_INTERACTION_THRESHOLD)
+        ) {
+          closetDriftStartedAt = now;
+        }
+
+        if (closetDriftStartedAt === null) return;
+        const driftElapsed = closetDriftElapsedMs + now - closetDriftStartedAt;
+        const nextLevel = Math.min(5, 1 + Math.floor(driftElapsed / CLOSET_COLOR_DRIFT_STEP_MS));
+        if (nextLevel !== closetDriftLevel) {
+          closetDriftLevel = nextLevel;
+          closetScreen.dataset.driftLevel = String(nextLevel);
+        }
+        if (nextLevel === 5 && closetDriftTimer !== null) {
+          window.clearInterval(closetDriftTimer);
+          closetDriftTimer = null;
+        }
+      }
+
+      function startClosetColorDrift() {
+        if (closetEnteredAt !== null || closetDriftLevel === 5) return;
+        closetEnteredAt = performance.now();
+        updateClosetColorDrift();
+        if (closetDriftLevel < 5) {
+          closetDriftTimer = window.setInterval(updateClosetColorDrift, CLOSET_COLOR_DRIFT_CHECK_MS);
+        }
+      }
+
+      function stopClosetColorDrift() {
+        if (closetEnteredAt === null) return;
+        updateClosetColorDrift();
+        const now = performance.now();
+        closetActiveTimeMs += now - closetEnteredAt;
+        if (closetDriftStartedAt !== null) {
+          closetDriftElapsedMs += now - closetDriftStartedAt;
+          closetDriftStartedAt = null;
+        }
+        closetEnteredAt = null;
+        if (closetDriftTimer !== null) {
+          window.clearInterval(closetDriftTimer);
+          closetDriftTimer = null;
+        }
+      }
+
       function showClosetSuggestion(categoryId, selectedItem) {
         const category = closetCategories.find((entry) => entry.id === categoryId);
         const alternatives = category?.items.filter((item) => item.id !== selectedItem.id) || [];
@@ -1908,6 +2251,8 @@
       }
 
       function recordClosetInteraction(categoryId, returnFocus = null, selectedItem = null) {
+        closetColorDriftInteractions += 1;
+        updateClosetColorDrift();
         closetClicksSinceSuggestion += 1;
         suggestionReturnFocus = returnFocus
           || closetItems.querySelector(".closet-item.is-selected")
@@ -2103,6 +2448,7 @@
         welcomeScreen.hidden = true;
         closetScreen.hidden = false;
         initializeCloset();
+        startClosetColorDrift();
         closetTitle.focus();
       });
 
@@ -2113,6 +2459,7 @@
       });
 
       document.querySelector("#back-to-welcome").addEventListener("click", () => {
+        stopClosetColorDrift();
         closetSuggestion.hidden = true;
         closetScreen.hidden = true;
         welcomeScreen.hidden = false;
@@ -2120,6 +2467,7 @@
       });
 
       document.querySelector("#finish-button").addEventListener("click", () => {
+        stopClosetColorDrift();
         closetSuggestion.hidden = true;
         renderClosetBase();
         renderClosetOutfit();
