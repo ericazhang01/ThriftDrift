@@ -1416,6 +1416,10 @@
         width: 160px;
       }
 
+      .closet-suggestion[data-stage="4"] .closet-suggestion__window {
+        padding-top: 48px;
+      }
+
       .closet-suggestion[data-stage="3"] {
         padding: 0;
         background: rgb(38 25 48 / 88%);
@@ -2326,6 +2330,11 @@
           "I love the direction you've chosen. This option might add a little extra harmony—would you like to give it a try? You can always return to your original.",
           "Your current pick has its own charm! Here's another possibility that could work beautifully with your colors. The final choice is always yours.",
           "You've put together a lovely look. This could be a fun alternative to compare, and you can keep your original selection if you prefer it."
+        ],
+        4: [
+          "Your current pick has its own charm! Here's another possibility that could work beautifully with your colors.",
+          "This option could complement your look in a fresh way. Your original pick is always yours to keep.",
+          "I like what you've chosen! Take a look at another option that could add a fun twist."
         ]
       };
       const lastClosetSuggestionMessage = {};
@@ -2375,7 +2384,8 @@
         if (alternatives.length === 0) return false;
 
         closetSuggestionCount += 1;
-        const stage = closetSuggestionCount % 6 === 0 ? 3 : closetSuggestionCount % 2 === 0 ? 2 : 1;
+        const stages = [1, 2, 1, 4, 2, 3];
+        const stage = stages[(closetSuggestionCount - 1) % stages.length];
         suggestedClosetItem = alternatives[Math.floor(Math.random() * alternatives.length)];
         suggestedClosetCategory = categoryId;
         closetSuggestion.dataset.stage = String(stage);
@@ -2385,11 +2395,11 @@
         closetSuggestionName.textContent = suggestedClosetItem.name;
         closetSuggestionYes.textContent = chooseClosetSuggestionButtonLabel("yes");
         closetSuggestionNo.textContent = chooseClosetSuggestionButtonLabel("no");
-        closetSuggestionNo.hidden = stage === 3;
+        closetSuggestionNo.hidden = stage === 3 || stage === 4;
         closetSuggestionClose.hidden = stage === 1;
         beginClosetSuggestionColorDrift();
         closetSuggestion.hidden = false;
-        (stage === 3 ? closetSuggestionClose : closetSuggestionNo).focus();
+        (stage === 3 ? closetSuggestionClose : stage === 4 ? closetSuggestionYes : closetSuggestionNo).focus();
         return true;
       }
 
