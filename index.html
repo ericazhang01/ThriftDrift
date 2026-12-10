@@ -739,6 +739,26 @@
         line-height: 1.6;
       }
 
+      .final-words {
+        display: grid;
+        gap: 20px;
+        padding: clamp(20px, 4vw, 38px);
+      }
+
+      .final-words {
+        text-align: center;
+      }
+
+      .final-words .step-title {
+        max-width: none;
+      }
+
+      .final-words .step-description {
+        max-width: 56ch;
+        margin: 10px auto 0;
+        line-height: 1.6;
+      }
+
       .final-drift-card {
         display: grid;
         justify-items: center;
@@ -1483,7 +1503,6 @@
         font-size: 1.3rem;
       }
 
-
       .closet-footer {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1876,6 +1895,16 @@
                 <h3 class="final-outfit-title pixel-font" id="final-outfit-title">Final outfit</h3>
                 <div class="final-outfit-panel" id="final-outfit" role="img" aria-label="Final outfit"></div>
               </section>
+            </div>
+            <div class="final-words">
+              <h2 class="step-title" id="final-title" tabindex="-1">We hope you have enjoyed creating a beautiful outfit!</h2>
+              <p class="step-description"> 
+                AI can often influence the decisions we make, and AI drift erodes your skills 
+                and human abilities over time when you use it in your work. It is important to 
+                think more consciously about how your choices, no matter how much it feels like 
+                it comes from you, can actually be influenced by outside factors such as AI. Especially as 
+                AI usage becomes more common, it is important to think critically about how it influences your work and daily life. 
+                We hope you will play again! </p>
             </div>
             <div class="final-actions">
               <button class="back-button" id="back-to-closet" type="button">← Back to closet</button>
@@ -2389,7 +2418,7 @@
       function beginClosetSuggestionColorDrift() {
         closetColorDriftProgress = Math.min(
           CLOSET_COLOR_DRIFT_MAX_PROGRESS,
-          closetColorDriftProgress + 0.2
+          closetColorDriftProgress + 0.4
         );
         updateClosetColorDrift();
       }
@@ -2408,8 +2437,7 @@
         if (alternatives.length === 0) return false;
 
         closetSuggestionCount += 1;
-        const stages = [1, 2, 1, 4, 2, 3];
-        const stage = stages[(closetSuggestionCount - 1) % stages.length];
+        const stage = Math.min(closetSuggestionCount, 4);
         suggestedClosetItem = alternatives[Math.floor(Math.random() * alternatives.length)];
         suggestedClosetCategory = categoryId;
         closetSuggestion.dataset.stage = String(stage);
@@ -2439,7 +2467,7 @@
         if (closetAssetClicksSinceSuggestion < closetAssetClicksUntilSuggestion) return;
         if (!showClosetSuggestion(categoryId, selectedItem)) return;
         closetAssetClicksSinceSuggestion = 0;
-        closetAssetClicksUntilSuggestion = 2 + Math.floor(Math.random() * 4);
+        closetAssetClicksUntilSuggestion = 2 + Math.floor(Math.random() * 3);
       }
 
       function snapshotClosetSelection() {
