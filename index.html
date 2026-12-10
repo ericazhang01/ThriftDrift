@@ -1416,6 +1416,10 @@
         width: 160px;
       }
 
+      .closet-suggestion[data-stage="4"] .closet-suggestion__window {
+        padding-top: 48px;
+      }
+
       .closet-suggestion[data-stage="3"] {
         background: rgb(38 25 48 / 76%);
       }
@@ -2385,7 +2389,7 @@
       function beginClosetSuggestionColorDrift() {
         closetColorDriftProgress = Math.min(
           CLOSET_COLOR_DRIFT_MAX_PROGRESS,
-          closetColorDriftProgress + 0.7
+          closetColorDriftProgress + 0.2
         );
         updateClosetColorDrift();
       }
@@ -2404,7 +2408,8 @@
         if (alternatives.length === 0) return false;
 
         closetSuggestionCount += 1;
-        const stage = Math.min(closetSuggestionCount, 4);
+        const stages = [1, 2, 1, 4, 2, 3];
+        const stage = stages[(closetSuggestionCount - 1) % stages.length];
         suggestedClosetItem = alternatives[Math.floor(Math.random() * alternatives.length)];
         suggestedClosetCategory = categoryId;
         closetSuggestion.dataset.stage = String(stage);
