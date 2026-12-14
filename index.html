@@ -987,6 +987,14 @@
         padding: 16px;
       }
 
+      .closet-item-group-title {
+        grid-column: 1 / -1;
+        margin: 8px 0 0;
+        color: var(--drift-text);
+        font-size: 0.78rem;
+        font-weight: 900;
+      }
+
       .closet-item {
         position: relative;
         display: grid;
@@ -1838,7 +1846,9 @@
                 <img class="closet-layer closet-layer--shirt" id="closet-shirt" alt="" hidden>
                 <img class="closet-layer closet-layer--jeans" id="closet-jeans" alt="" hidden>
                 <img class="closet-layer closet-layer--skirt" id="closet-skirt" alt="" hidden>
-                <img class="closet-layer closet-layer--accessory" id="closet-accessory" alt="" hidden>
+                <img class="closet-layer closet-layer--accessory" id="closet-accessory-1" alt="" hidden>
+                <img class="closet-layer closet-layer--accessory" id="closet-accessory-2" alt="" hidden>
+                <img class="closet-layer closet-layer--accessory" id="closet-accessory-3" alt="" hidden>
                 <img class="closet-layer closet-layer--shoe" id="closet-shoe" alt="" hidden>
                 <div class="closet-platform" aria-hidden="true"></div>
               </div>
@@ -2274,6 +2284,34 @@
         welcomeTitle.focus();
       });
 
+      const accessoryGroups = [
+        {
+          id: "accessory-group-1",
+          label: "Accessory 1 or 2",
+          items: [
+            { id: "acc-1", name: "Accessory 1", image: "assets/Accessories/Acc_1.png", groupId: "accessory-group-1" },
+            { id: "acc-2", name: "Accessory 2", image: "assets/Accessories/Acc_2.png", groupId: "accessory-group-1" }
+          ]
+        },
+        {
+          id: "accessory-group-2",
+          label: "Accessory 3 styles",
+          items: [
+            { id: "acc-3", name: "Accessory 3", image: "assets/Accessories/Acc_3.png", groupId: "accessory-group-2" },
+            { id: "acc-3-alt", name: "Accessory 3 Alt", image: "assets/Accessories/Acc_3_opt_2.png", groupId: "accessory-group-2" },
+            { id: "acc-3-alt-2", name: "Accessory 3 Alt 2", image: "assets/Accessories/Acc_3_opt_3.png", groupId: "accessory-group-2" }
+          ]
+        },
+        {
+          id: "accessory-group-3",
+          label: "Accessory 4 or 5",
+          items: [
+            { id: "acc-4", name: "Accessory 4", image: "assets/Accessories/Acc_4.png", groupId: "accessory-group-3" },
+            { id: "acc-5", name: "Accessory 5", image: "assets/Accessories/Acc_5.png", groupId: "accessory-group-3" }
+          ]
+        }
+      ];
+
       const closetCategories = [
         {
           id: "dress",
@@ -2318,15 +2356,8 @@
         {
           id: "accessory",
           label: "Accessories",
-          items: [
-            { id: "acc-1", name: "Accessory 1", image: "assets/Accessories/Acc_1.png" },
-            { id: "acc-2", name: "Accessory 2", image: "assets/Accessories/Acc_2.png" },
-            { id: "acc-3", name: "Accessory 3", image: "assets/Accessories/Acc_3.png" },
-            { id: "acc-3-alt", name: "Accessory 3 Alt", image: "assets/Accessories/Acc_3_opt_2.png" },
-            { id: "acc-3-alt-2", name: "Accessory 3 Alt 2", image: "assets/Accessories/Acc_3_opt_3.png" },
-            { id: "acc-4", name: "Accessory 4", image: "assets/Accessories/Acc_4.png" },
-            { id: "acc-5", name: "Accessory 5", image: "assets/Accessories/Acc_5.png" }
-          ]
+          groups: accessoryGroups,
+          items: accessoryGroups.flatMap((group) => group.items)
         },
         {
           id: "shoe",
@@ -2348,7 +2379,7 @@
         shirt: null,
         jeans: null,
         skirt: null,
-        accessory: null,
+        accessory: Object.fromEntries(accessoryGroups.map((group) => [group.id, null])),
         shoe: null
       };
       let activeClosetCategory = "dress";
@@ -2357,7 +2388,12 @@
       let closetAssetClicksSinceSuggestion = 0;
       let closetAssetClicksUntilSuggestion = 2 + Math.floor(Math.random() * 3);
       let closetSuggestionCount = 0;
-      const originalClosetSelection = Object.fromEntries(closetCategoryIds.map((categoryId) => [categoryId, null]));
+      const originalClosetSelection = Object.fromEntries(closetCategoryIds.map((categoryId) => [
+        categoryId,
+        categoryId === "accessory"
+          ? Object.fromEntries(accessoryGroups.map((group) => [group.id, null]))
+          : null
+      ]));
       const suggestionInfluencedCategories = new Set();
       let suggestionReturnFocus = null;
       let suggestedClosetItem = null;
@@ -2433,7 +2469,10 @@
 
       function showClosetSuggestion(categoryId, selectedItem) {
         const category = closetCategories.find((entry) => entry.id === categoryId);
-        const alternatives = category?.items.filter((item) => item.id !== selectedItem.id) || [];
+        const alternatives = category?.items.filter((item) =>
+          item.id !== selectedItem.id
+          && (categoryId !== "accessory" || item.groupId === selectedItem.groupId)
+        ) || [];
         if (alternatives.length === 0) return false;
 
         closetSuggestionCount += 1;
@@ -2462,7 +2501,10 @@
       }
 
       function recordClosetAssetTry(categoryId, selectedItem, previousSelection) {
-        if (!selectedItem || selectedItem.id === previousSelection?.id) return;
+        const previousItem = categoryId === "accessory"
+          ? previousSelection?.[selectedItem?.groupId]
+          : previousSelection;
+        if (!selectedItem || selectedItem.id === previousItem?.id) return;
         closetAssetClicksSinceSuggestion += 1;
         if (closetAssetClicksSinceSuggestion < closetAssetClicksUntilSuggestion) return;
         if (!showClosetSuggestion(categoryId, selectedItem)) return;
@@ -2473,17 +2515,31 @@
       function snapshotClosetSelection() {
         return Object.fromEntries(closetCategoryIds.map((categoryId) => [
           categoryId,
-          closetSelection[categoryId] ? { ...closetSelection[categoryId] } : null
+          categoryId === "accessory"
+            ? Object.fromEntries(Object.entries(closetSelection.accessory).map(([groupId, item]) => [
+              groupId,
+              item ? { ...item } : null
+            ]))
+            : closetSelection[categoryId] ? { ...closetSelection[categoryId] } : null
         ]));
+      }
+
+      function getClosetSelectionSignature(categoryId, selection) {
+        if (categoryId !== "accessory") return selection[categoryId]?.id || null;
+        return accessoryGroups.map((group) => selection.accessory?.[group.id]?.id || "").join("|");
       }
 
       function recordHumanClosetChoice(previousSelection, explicitlyChosenCategory) {
         closetCategoryIds.forEach((categoryId) => {
-          const selectionChanged = previousSelection[categoryId]?.id !== closetSelection[categoryId]?.id;
+          const selectionChanged = getClosetSelectionSignature(categoryId, previousSelection)
+            !== getClosetSelectionSignature(categoryId, closetSelection);
           if (selectionChanged || categoryId === explicitlyChosenCategory) {
-            originalClosetSelection[categoryId] = closetSelection[categoryId]
-              ? { ...closetSelection[categoryId] }
-              : null;
+            originalClosetSelection[categoryId] = categoryId === "accessory"
+              ? Object.fromEntries(Object.entries(closetSelection.accessory).map(([groupId, item]) => [
+                groupId,
+                item ? { ...item } : null
+              ]))
+              : closetSelection[categoryId] ? { ...closetSelection[categoryId] } : null;
             suggestionInfluencedCategories.delete(categoryId);
           }
         });
@@ -2524,6 +2580,25 @@
 
       function renderClosetOutfit(stage = closetCharacterStage, selection = closetSelection) {
         closetCategoryIds.forEach((categoryId) => {
+          if (categoryId === "accessory") {
+            accessoryGroups.forEach((group, index) => {
+              const layer = stage.querySelector(`#closet-accessory-${index + 1}`);
+              const item = selection.accessory?.[group.id];
+              if (item) {
+                layer.src = item.image;
+                layer.alt = item.name;
+                layer.className = `closet-layer closet-layer--accessory closet-layer--${item.id}`;
+                layer.hidden = false;
+              } else {
+                layer.removeAttribute("src");
+                layer.alt = "";
+                layer.className = "closet-layer closet-layer--accessory";
+                layer.hidden = true;
+              }
+            });
+            return;
+          }
+
           const layer = stage.querySelector(`#closet-${categoryId}`);
           const item = selection[categoryId];
           if (item) {
@@ -2541,6 +2616,14 @@
       }
 
       function applyClosetItem(categoryId, item) {
+        if (categoryId === "accessory") {
+          const groupId = item.groupId;
+          closetSelection.accessory[groupId] = closetSelection.accessory[groupId]?.id === item.id ? null : item;
+          renderClosetOutfit();
+          renderClosetItems(activeClosetCategory);
+          return;
+        }
+
         if (closetSelection[categoryId]?.id === item.id) {
           closetSelection[categoryId] = null;
         } else {
@@ -2570,7 +2653,19 @@
         applyClosetItem(categoryId, item);
         recordHumanClosetChoice(previousSelection, categoryId);
         recordClosetInteraction();
-        recordClosetAssetTry(categoryId, closetSelection[categoryId], previousSelection[categoryId]);
+        const selectedItem = categoryId === "accessory"
+          ? closetSelection.accessory[item.groupId]
+          : closetSelection[categoryId];
+        recordClosetAssetTry(categoryId, selectedItem, previousSelection[categoryId]);
+      }
+
+      function clearClosetAccessoryGroup(groupId) {
+        const previousSelection = snapshotClosetSelection();
+        closetSelection.accessory[groupId] = null;
+        renderClosetOutfit();
+        renderClosetItems(activeClosetCategory);
+        recordHumanClosetChoice(previousSelection, "accessory");
+        recordClosetInteraction();
       }
 
       function clearClosetCategory(categoryId) {
@@ -2592,35 +2687,57 @@
           tab.setAttribute("aria-selected", tab.dataset.category === categoryId ? "true" : "false");
         });
 
-        const noneButton = document.createElement("button");
-        noneButton.type = "button";
-        noneButton.className = "closet-item closet-item--none";
-        if (!closetSelection[categoryId]) noneButton.classList.add("is-selected");
-        noneButton.setAttribute("aria-label", `Remove ${category.label}`);
-        const noneName = document.createElement("span");
-        noneName.className = "closet-item__name";
-        noneName.textContent = "None";
-        noneButton.append(noneName);
-        noneButton.addEventListener("click", () => clearClosetCategory(categoryId));
-        container.append(noneButton);
+        const itemGroups = categoryId === "accessory"
+          ? category.groups
+          : [{ id: categoryId, label: category.label, items: category.items }];
+        itemGroups.forEach((group) => {
+          if (categoryId === "accessory") {
+            const heading = document.createElement("p");
+            heading.className = "closet-item-group-title";
+            heading.textContent = group.label;
+            container.append(heading);
+          }
 
-        category.items.forEach((item) => {
-          const button = document.createElement("button");
-          button.type = "button";
-          button.className = "closet-item";
-          if (closetSelection[categoryId]?.id === item.id) button.classList.add("is-selected");
-          button.setAttribute("aria-label", item.name);
-          button.setAttribute("aria-pressed", closetSelection[categoryId]?.id === item.id ? "true" : "false");
+          const noneButton = document.createElement("button");
+          noneButton.type = "button";
+          noneButton.className = "closet-item closet-item--none";
+          const selectedItem = categoryId === "accessory"
+            ? closetSelection.accessory[group.id]
+            : closetSelection[categoryId];
+          if (!selectedItem) noneButton.classList.add("is-selected");
+          noneButton.setAttribute("aria-label", `Remove ${group.label}`);
+          noneButton.setAttribute("aria-pressed", selectedItem ? "false" : "true");
+          const noneName = document.createElement("span");
+          noneName.className = "closet-item__name";
+          noneName.textContent = "None";
+          noneButton.append(noneName);
+          noneButton.addEventListener("click", () => {
+            if (categoryId === "accessory") clearClosetAccessoryGroup(group.id);
+            else clearClosetCategory(categoryId);
+          });
+          container.append(noneButton);
 
-          const image = document.createElement("img");
-          image.src = item.image;
-          image.alt = "";
-          const name = document.createElement("span");
-          name.className = "closet-item__name";
-          name.textContent = item.name;
-          button.append(image, name);
-          button.addEventListener("click", () => selectClosetItem(categoryId, item));
-          container.append(button);
+          group.items.forEach((item) => {
+            const button = document.createElement("button");
+            button.type = "button";
+            button.className = "closet-item";
+            const currentItem = categoryId === "accessory"
+              ? closetSelection.accessory[group.id]
+              : closetSelection[categoryId];
+            if (currentItem?.id === item.id) button.classList.add("is-selected");
+            button.setAttribute("aria-label", item.name);
+            button.setAttribute("aria-pressed", currentItem?.id === item.id ? "true" : "false");
+
+            const image = document.createElement("img");
+            image.src = item.image;
+            image.alt = "";
+            const name = document.createElement("span");
+            name.className = "closet-item__name";
+            name.textContent = item.name;
+            button.append(image, name);
+            button.addEventListener("click", () => selectClosetItem(categoryId, item));
+            container.append(button);
+          });
         });
       }
 
@@ -2686,7 +2803,8 @@
         finalOutfit.replaceChildren(finalStage);
         const driftedSlots = closetCategoryIds.filter((categoryId) =>
           suggestionInfluencedCategories.has(categoryId)
-          && originalClosetSelection[categoryId]?.id !== closetSelection[categoryId]?.id
+          && getClosetSelectionSignature(categoryId, originalClosetSelection)
+            !== getClosetSelectionSignature(categoryId, closetSelection)
         ).length;
         const percentage = Math.round((driftedSlots / closetCategoryIds.length) * 100);
         driftPercentage.textContent = `${percentage}%`;
@@ -2714,7 +2832,8 @@
           const previousSelection = snapshotClosetSelection();
           applyClosetItem(suggestedClosetCategory, suggestedClosetItem);
           closetCategoryIds.forEach((categoryId) => {
-            if (previousSelection[categoryId]?.id !== closetSelection[categoryId]?.id) {
+            if (getClosetSelectionSignature(categoryId, previousSelection)
+              !== getClosetSelectionSignature(categoryId, closetSelection)) {
               suggestionInfluencedCategories.add(categoryId);
             }
           });
